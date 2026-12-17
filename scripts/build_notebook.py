@@ -677,8 +677,10 @@ deliverables are copied into the submission package by `scripts/build_submission
     )
 
     notebook = b.notebook()
-    NOTEBOOK_PATH.write_text(json.dumps(notebook, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    HTML_PATH.write_text(render_notebook_html(notebook), encoding="utf-8")
+    NOTEBOOK_PATH.write_text(
+        json.dumps(notebook, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    )
+    HTML_PATH.write_text(render_notebook_html(notebook), encoding="utf-8", newline="\n")
     print(f"Notebook: {NOTEBOOK_PATH} ({NOTEBOOK_PATH.stat().st_size:,} bytes, {len(b.cells)} cells)")
     print(f"HTML: {HTML_PATH} ({HTML_PATH.stat().st_size:,} bytes)")
     if missing_measured:

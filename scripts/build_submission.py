@@ -223,7 +223,10 @@ def copy_file(relative: str) -> None:
 
 
 def directory_files(base: Path) -> list[Path]:
-    return sorted(path for path in base.rglob("*") if path.is_file())
+    return sorted(
+        path for path in base.rglob("*")
+        if path.is_file() and ".git" not in path.relative_to(base).parts
+    )
 
 
 def build_package() -> dict[str, Any]:
@@ -233,8 +236,18 @@ def build_package() -> dict[str, Any]:
         resolved = PACKAGE_DIR.resolve()
         if resolved != (ROOT / "submission").resolve():
             raise RuntimeError("Unexpected submission directory target")
-        shutil.rmtree(PACKAGE_DIR)
-    PACKAGE_DIR.mkdir(parents=True)
+        # submission/ can itself be a Git working tree. Refresh generated
+        # deliverables in place and preserve .git so rebuilding never destroys
+        # the repository history or remote configuration.
+        for child in PACKAGE_DIR.iterdir():
+            if child.name == ".git":
+                continue
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+    else:
+        PACKAGE_DIR.mkdir(parents=True)
     for relative in SINGLE_FILES + DATA_FILES:
         copy_file(relative)
     ignore = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".DS_Store")
@@ -251,7 +264,7 @@ def build_package() -> dict[str, Any]:
     ]
     missing = [row["stage"] for row in gpu_rows if not row["measured_report_present"]]
     (PACKAGE_DIR / "SUBMISSION_STATUS.md").write_text(
-        submission_status_markdown(built_at, gpu_rows, manual_rows), encoding="utf-8"
+        submission_status_markdown(built_at, gpu_rows, manual_rows), encoding="utf-8", newline="\n"
     )
 
     required_files = {
@@ -323,7 +336,9 @@ def build_package() -> dict[str, Any]:
         ],
     }
     manifest_path = PACKAGE_DIR / "submission_manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    )
 
     if ARCHIVE_PATH.exists():
         ARCHIVE_PATH.unlink()

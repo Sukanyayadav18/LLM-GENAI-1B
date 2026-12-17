@@ -43,8 +43,9 @@ chmod +x run_chat_linux.sh       # once, if your checkout did not preserve +x
 ./run_chat_linux.sh check        # dependencies/adapter check only
 ```
 
-Both launchers locate Python (set `PYTHON=/path/to/python` to override), change
-to the project directory, and pass any extra options to the app. Examples:
+Both launchers prefer the workspace's `.venv` when present, locate system Python
+otherwise (set `PYTHON=/path/to/python` to override), change to the project
+directory, and pass any extra options to the app. Examples:
 
 ```bash
 run_chat_windows.cmd cli --mode base --device cpu --precision fp32

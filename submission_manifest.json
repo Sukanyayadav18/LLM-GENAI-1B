@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_name": "Assignment1B_V4_Submission",
-  "built_at_utc": "2026-12-17T22:20:19+00:00",
+  "built_at_utc": "2026-12-17T22:27:21+00:00",
   "builder": "scripts/build_submission.py",
   "submission_state": "partial_gpu_results_pending",
   "ready_as_complete_graded_submission": false,
@@ -10,15 +10,15 @@
       "requirement": "python_notebook_with_output",
       "path": "assignment1b.ipynb",
       "present": true,
-      "bytes": 77475,
-      "sha256": "6d26da6903221972e88e54c2a6f6b45869d3c05ede42051bd3ab4ec1ebe237b0"
+      "bytes": 76218,
+      "sha256": "43954a865098960e75bbb7896fc66b4527ae6c14a0cce3bd1dba54a4fb4ff9d0"
     },
     {
       "requirement": "html_export_with_output",
       "path": "assignment1b.html",
       "present": true,
-      "bytes": 106023,
-      "sha256": "3663f7bf3a3ea47990b5fbe69198f55c02bbcf9699f37c775e70bcf4c5cc1f2e"
+      "bytes": 105597,
+      "sha256": "e7231fe14834f9cfc9dd1b3c9a412bf4785d783e3245698b518a06ef6dc1c49b"
     },
     {
       "requirement": "instruction_dataset_jsonl",
@@ -123,7 +123,7 @@
     "Manual review/recommendation pending: production_quality"
   ],
   "file_count_excluding_this_manifest": 66,
-  "total_bytes_excluding_this_manifest": 4869433,
+  "total_bytes_excluding_this_manifest": 4868291,
   "files": [
     {
       "path": ".gitignore",
@@ -257,13 +257,13 @@
     },
     {
       "path": "assignment1b.html",
-      "bytes": 106023,
-      "sha256": "3663f7bf3a3ea47990b5fbe69198f55c02bbcf9699f37c775e70bcf4c5cc1f2e"
+      "bytes": 105597,
+      "sha256": "e7231fe14834f9cfc9dd1b3c9a412bf4785d783e3245698b518a06ef6dc1c49b"
     },
     {
       "path": "assignment1b.ipynb",
-      "bytes": 77475,
-      "sha256": "6d26da6903221972e88e54c2a6f6b45869d3c05ede42051bd3ab4ec1ebe237b0"
+      "bytes": 76218,
+      "sha256": "43954a865098960e75bbb7896fc66b4527ae6c14a0cce3bd1dba54a4fb4ff9d0"
     },
     {
       "path": "chat_app.py",
@@ -352,8 +352,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 49143,
-      "sha256": "ea94157a3d72a32b3b9271d3f6f8e301b8e29c79fd5d1329f25848440beeec89"
+      "bytes": 49205,
+      "sha256": "6f17172b647da0641811f67f5dfb27f8cdbb62fed6581c4d0dc4a616cf5865e3"
     },
     {
       "path": "reproducibility.py",
@@ -407,13 +407,13 @@
     },
     {
       "path": "scripts/build_notebook.py",
-      "bytes": 41190,
-      "sha256": "e4aa3ae86cabdfa330f937ddb96a6b427cc1f228174917b2424cdf11b85910e0"
+      "bytes": 41232,
+      "sha256": "97cbabddf35eb9bfb28115fed1fac63023e38fac1888b3355e12ce9280724229"
     },
     {
       "path": "scripts/build_submission.py",
-      "bytes": 14636,
-      "sha256": "285ebeecd9829bc67a91ef454f755bc0244363435ce503eb79ef47f2325ff69a"
+      "bytes": 15160,
+      "sha256": "ff04b3a09cc06ee521eef7399afdf9dbdad79979189df73a6577fca5eb6bb433"
     },
     {
       "path": "scripts/clean_corpus.py",
@@ -452,8 +452,8 @@
     },
     {
       "path": "SUBMISSION_STATUS.md",
-      "bytes": 4155,
-      "sha256": "811d10de658a14b6a7c17816edea5959c0f42c01b5e670df7f6137ee564fd5b8"
+      "bytes": 4068,
+      "sha256": "13365e3bdaaf211093f17e43008f83771909f0e17c5308b11617ff9190fc1355"
     }
   ],
   "notes": [
