@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.tmp/
+.tokenizer_cache/
+
+# Downloaded/generated large artifacts are local until submission packaging.
+data/raw_pdfs/*
+!data/raw_pdfs/.gitkeep
+data/raw_text/*
+!data/raw_text/.gitkeep
+artifacts/adapter_b/*
+!artifacts/adapter_b/.gitkeep
+**/**/README.*

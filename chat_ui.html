@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>V4 Clinical Protocol Lookup — Local Assistant</title>
+<style>
+  :root {
+    --navy: #10344a;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-soft: #ccfbf1;
+    --ink: #182a3a;
+    --muted: #5d7183;
+    --line: #d8e3ec;
+    --paper: #ffffff;
+    --canvas: #eef4f7;
+    --assistant: #f7fafc;
+    --shadow: 0 18px 50px rgba(16, 52, 74, .12);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 5%, rgba(20, 184, 166, .14), transparent 31rem),
+      radial-gradient(circle at 90% 100%, rgba(14, 116, 144, .14), transparent 34rem),
+      var(--canvas);
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  button, textarea, input { font: inherit; }
+  button { cursor: pointer; }
+  .app {
+    width: min(1120px, calc(100% - 24px));
+    height: min(920px, calc(100dvh - 24px));
+    margin: 12px auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid rgba(216, 227, 236, .95);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 20px;
+    color: white;
+    background: linear-gradient(120deg, #0f5b63 0%, #10344a 58%, #12263a 100%);
+  }
+  .brand-mark {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    color: #083b42;
+    background: linear-gradient(145deg, #a7f3d0, #5eead4);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 12px rgba(0,0,0,.16);
+  }
+  .brand-mark svg { width: 27px; height: 27px; }
+  .brand-copy { min-width: 0; flex: 1 1 auto; }
+  .brand-copy h1 { margin: 0; font-size: 1.08rem; letter-spacing: .01em; font-weight: 650; }
+  .brand-copy p { margin: 2px 0 0; color: #c8dce7; font-size: .77rem; }
+  .status-row { display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 9px;
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 999px;
+    background: rgba(255,255,255,.09);
+    color: #f0f9ff;
+    font-size: .71rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #a7f3d0; box-shadow: 0 0 0 3px rgba(167,243,208,.14); }
+  .dot.loading { background: #fde68a; animation: pulse 1s infinite alternate; }
+  @keyframes pulse { to { opacity: .35; } }
+  .top-actions { display: flex; gap: 7px; margin-left: 5px; }
+  .icon-button {
+    border: 1px solid rgba(255,255,255,.24);
+    color: #e6f4f1;
+    background: rgba(255,255,255,.07);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: .74rem;
+  }
+  .icon-button:hover { background: rgba(255,255,255,.16); }
+  .icon-button:disabled { opacity: .45; cursor: not-allowed; }
+  .chat {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 22px 24px 12px;
+    scroll-behavior: smooth;
+    background:
+      linear-gradient(rgba(255,255,255,.93), rgba(255,255,255,.93)),
+      repeating-linear-gradient(0deg, transparent 0 27px, #dce8ee 28px);
+  }
+  .empty {
+    max-width: 720px;
+    margin: 5vh auto 0;
+    text-align: center;
+  }
+  .empty .eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    color: var(--teal-dark);
+    background: #dcfaf4;
+    border: 1px solid #b2efe3;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .085em;
+    text-transform: uppercase;
+  }
+  .empty h2 { margin: 0 0 8px; color: var(--navy); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -.02em; }
+  .empty .lead { max-width: 590px; margin: 0 auto; color: var(--muted); font-size: .93rem; }
+  .suggestions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 25px; text-align: left; }
+  .suggestion {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 13px 14px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 13px rgba(16,52,74,.05);
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .suggestion:hover { border-color: #5ecfbd; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(16,52,74,.09); }
+  .suggestion .sid { color: var(--teal-dark); font-size: .67rem; font-weight: 800; letter-spacing: .07em; }
+  .suggestion .stext { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .78rem; line-height: 1.45; }
+  .messages { display: flex; flex-direction: column; gap: 17px; max-width: 950px; margin: 0 auto; }
+  .message { display: flex; gap: 10px; align-items: flex-start; animation: rise .19s ease-out; }
+  @keyframes rise { from { transform: translateY(5px); opacity: .35; } to { transform: none; opacity: 1; } }
+  .message.user { flex-direction: row-reverse; }
+  .avatar {
+    width: 30px; height: 30px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    border-radius: 9px;
+    font-size: .68rem; font-weight: 800;
+    color: #fff; background: var(--navy);
+    box-shadow: 0 2px 5px rgba(16,52,74,.16);
+  }
+  .message.user .avatar { background: var(--teal); }
+  .bubble-wrap { max-width: min(82%, 760px); }
+  .message.user .bubble-wrap { text-align: right; }
+  .bubble {
+    display: inline-block;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 5px 15px 15px 15px;
+    background: var(--assistant);
+    color: #203749;
+    font-size: .89rem;
+    line-height: 1.62;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .message.user .bubble { color: #fff; background: linear-gradient(135deg, #0f766e, #0d6b73); border-color: transparent; border-radius: 15px 5px 15px 15px; }
+  .meta { margin-top: 5px; color: #718397; font-size: .68rem; }
+  .message.user .meta { text-align: right; }
+  .error-bubble { border-color: #fecaca; color: #8a1c1c; background: #fff5f5; }
+  .typing { display: inline-flex; gap: 4px; padding: 5px 1px; align-items: center; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: #4b8e94; animation: bounce .85s infinite; }
+  .typing span:nth-child(2) { animation-delay: .12s; }
+  .typing span:nth-child(3) { animation-delay: .24s; }
+  @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4; } 40% { transform: translateY(-4px); opacity: 1; } }
+  .composer-shell {
+    border-top: 1px solid var(--line);
+    padding: 11px 20px 12px;
+    background: rgba(251,253,254,.98);
+  }
+  .settings { max-width: 950px; margin: 0 auto 8px; color: var(--muted); font-size: .75rem; }
+  .settings summary { cursor: pointer; width: max-content; padding: 2px 0; user-select: none; }
+  .settings summary:hover { color: var(--teal-dark); }
+  .settings-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 15px 22px; padding: 8px 2px 1px; }
+  .setting { display: flex; align-items: center; gap: 8px; }
+  .setting label { white-space: nowrap; }
+  .setting input[type="range"] { accent-color: var(--teal); width: 112px; }
+  .setting input[type="number"] { width: 68px; padding: 3px 6px; border: 1px solid #c9d7e2; border-radius: 6px; background: white; color: var(--ink); }
+  .setting output { font-variant-numeric: tabular-nums; color: var(--ink); min-width: 32px; }
+  .composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 7px 8px 7px 14px;
+    border: 1px solid #c7d7e2;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(16,52,74,.06);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .composer:focus-within { border-color: #37a99b; box-shadow: 0 0 0 3px rgba(20,184,166,.13); }
+  #prompt {
+    flex: 1 1 auto;
+    min-height: 42px;
+    max-height: 150px;
+    padding: 9px 0;
+    resize: none;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  #prompt::placeholder { color: #8a9baa; }
+  .send {
+    width: 42px; height: 42px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    border: 0;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    box-shadow: 0 3px 8px rgba(15,118,110,.24);
+  }
+  .send:hover:not(:disabled) { filter: brightness(1.07); }
+  .send:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+  .send svg { width: 20px; height: 20px; }
+  .footer-note { max-width: 950px; margin: 7px auto 0; color: #718397; font-size: .68rem; text-align: center; line-height: 1.4; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  @media (max-width: 820px) {
+    .suggestions { grid-template-columns: 1fr; max-width: 540px; margin-inline: auto; }
+    .suggestion .stext { -webkit-line-clamp: 2; }
+    .brand-copy p { display: none; }
+    .topbar { padding: 11px 13px; gap: 10px; }
+    .status-row { gap: 4px; }
+    .pill { font-size: .63rem; padding: 3px 7px; }
+    .top-actions .label { display: none; }
+    .chat { padding: 16px 13px 8px; }
+    .composer-shell { padding: 8px 12px 10px; }
+    .bubble-wrap { max-width: 88%; }
+  }
+  @media (max-width: 560px) {
+    .app { width: 100%; height: 100dvh; margin: 0; border-radius: 0; border: 0; }
+    .brand-copy h1 { font-size: .94rem; }
+    .brand-mark { width: 37px; height: 37px; border-radius: 11px; }
+    .status-row { max-width: 46%; }
+    #modePill { display: none; }
+    .empty { margin-top: 2vh; }
+    .empty h2 { font-size: 1.33rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 3.5h7v3.2a2 2 0 0 1-.6 1.4l-1.3 1.3v4.8l3.4 2.8v2H7v-2l3.4-2.8v-4.8L9.1 8.1a2 2 0 0 1-.6-1.4V3.5Z"/>
+        <path d="M9 6.8h6M9 19v2h6v-2"/>
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <h1>V4 Clinical Protocol Lookup</h1>
+      <p>Local, source-grounded reference assistant · educational demo</p>
+    </div>
+    <div class="status-row" aria-label="Model status">
+      <span class="pill" id="modePill"><span class="dot loading" id="statusDot"></span><span id="modeText">Connecting…</span></span>
+      <span class="pill" id="precisionPill">—</span>
+      <span class="pill" id="devicePill">—</span>
+      <div class="top-actions">
+        <button class="icon-button" id="clearButton" type="button" title="Start a new conversation">＋ <span class="label">New chat</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="chat" id="chat" aria-live="polite">
+    <section class="empty" id="emptyState">
+      <span class="eyebrow">Private · runs on this machine</span>
+      <h2>What would you like to check?</h2>
+      <p class="lead">Ask about a clinical protocol from the project’s cleaned guideline corpus. This assistant is a Qwen2.5 model with the same safety disclaimer as the evaluation system.</p>
+      <div class="suggestions" id="suggestions" aria-label="Suggested questions"></div>
+    </section>
+    <div class="messages" id="messages"></div>
+  </main>
+
+  <section class="composer-shell" aria-label="Message composer">
+    <details class="settings">
+      <summary>Generation settings</summary>
+      <div class="settings-grid">
+        <div class="setting">
+          <label for="temperature">Temperature</label>
+          <input id="temperature" type="range" min="0" max="1.5" step="0.05" value="0">
+          <output id="temperatureValue" for="temperature">0 · deterministic</output>
+        </div>
+        <div class="setting">
+          <label for="topP">Top-p</label>
+          <input id="topP" type="range" min="0.5" max="1" step="0.05" value="0.9">
+          <output id="topPValue" for="topP">0.90</output>
+        </div>
+        <div class="setting">
+          <label for="maxTokens">Max new tokens</label>
+          <input id="maxTokens" type="number" min="16" max="512" step="1" value="150">
+        </div>
+      </div>
+    </details>
+    <form class="composer" id="composer">
+      <label class="sr-only" for="prompt">Message</label>
+      <textarea id="prompt" rows="1" maxlength="20000" placeholder="Ask about a clinical protocol…" autocomplete="off"></textarea>
+      <button class="send" id="sendButton" type="submit" aria-label="Send message" title="Send message (Enter)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="footer-note">Educational/reference only — not a substitute for professional clinical judgment. Verify against the original guideline.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const state = { messages: [], busy: false, info: null };
+  const els = {
+    chat: $("chat"), empty: $("emptyState"), messages: $("messages"), suggestions: $("suggestions"),
+    composer: $("composer"), prompt: $("prompt"), send: $("sendButton"), clear: $("clearButton"),
+    modeText: $("modeText"), modePill: $("modePill"), statusDot: $("statusDot"),
+    precision: $("precisionPill"), device: $("devicePill"), temperature: $("temperature"),
+    temperatureValue: $("temperatureValue"), topP: $("topP"), topPValue: $("topPValue"),
+    maxTokens: $("maxTokens")
+  };
+
+  function scrollToBottom() {
+    els.chat.scrollTop = els.chat.scrollHeight;
+  }
+
+  function updateTemperatureLabel() {
+    const value = Number(els.temperature.value);
+    els.temperatureValue.textContent = value === 0 ? "0 · deterministic" : value.toFixed(2);
+    els.topP.disabled = value === 0;
+    els.topPValue.textContent = value === 0 ? "not used" : Number(els.topP.value).toFixed(2);
+  }
+
+  function setBusy(busy) {
+    state.busy = busy;
+    els.send.disabled = busy || !els.prompt.value.trim();
+    els.clear.disabled = busy;
+    els.prompt.disabled = busy;
+  }
+
+  function autoGrow() {
+    els.prompt.style.height = "auto";
+    els.prompt.style.height = Math.min(els.prompt.scrollHeight, 150) + "px";
+    if (!state.busy) els.send.disabled = !els.prompt.value.trim();
+  }
+
+  function labelForPrecision(precision) {
+    if (precision === "4bit") return "4-bit NF4";
+    if (precision === "bf16") return "bfloat16";
+    if (precision === "fp32") return "float32";
+    return precision;
+  }
+
+  function shortDevice(device) {
+    return String(device || "").replace("cuda:", "GPU ").replace("cpu", "CPU");
+  }
+
+  function applyInfo(info) {
+    state.info = info;
+    const adapter = info.adapter_loaded ? `Adapter ${info.adapter_name}` : "Base model";
+    els.modeText.textContent = adapter;
+    els.statusDot.classList.remove("loading");
+    els.precision.textContent = labelForPrecision(info.precision);
+    els.device.textContent = shortDevice(info.device);
+    els.modePill.title = `${info.base_model_id} @ ${info.base_model_revision}`;
+    els.precision.title = String(info.quantization || "");
+    if (typeof info.default_temperature === "number") els.temperature.value = String(info.default_temperature);
+    if (typeof info.default_top_p === "number") els.topP.value = String(info.default_top_p);
+    if (typeof info.default_max_new_tokens === "number") els.maxTokens.value = String(info.default_max_new_tokens);
+    els.maxTokens.max = String(info.max_new_tokens_limit || 512);
+    updateTemperatureLabel();
+    renderSuggestions(Array.isArray(info.suggestions) ? info.suggestions : []);
+  }
+
+  function renderSuggestions(suggestions) {
+    els.suggestions.replaceChildren();
+    suggestions.slice(0, 3).forEach((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "suggestion";
+      const id = document.createElement("span");
+      id.className = "sid";
+      id.textContent = `PROMPT ${item.id || `0${index + 1}`}`;
+      const text = document.createElement("span");
+      text.className = "stext";
+      text.textContent = item.text || "";
+      button.append(id, text);
+      button.addEventListener("click", () => {
+        els.prompt.value = item.text || "";
+        autoGrow();
+        els.prompt.focus();
+        els.prompt.setSelectionRange(els.prompt.value.length, els.prompt.value.length);
+      });
+      els.suggestions.appendChild(button);
+    });
+  }
+
+  function appendMessage(role, text, usage) {
+    els.empty.hidden = true;
+    const article = document.createElement("article");
+    article.className = `message ${role}`;
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "user" ? "You" : "V4";
+    avatar.setAttribute("aria-hidden", "true");
+    const wrap = document.createElement("div");
+    wrap.className = "bubble-wrap";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble" + (role === "error" ? " error-bubble" : "");
+    bubble.textContent = text;
+    wrap.appendChild(bubble);
+    if (role === "assistant" && usage) {
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const trimmed = usage.history_trimmed ? " · earlier history trimmed" : "";
+      const limited = usage.max_new_tokens_reached ? " · token limit reached" : "";
+      meta.textContent = `${usage.generated_tokens} tokens · ${Number(usage.elapsed_seconds).toFixed(2)} s · ${Number(usage.tokens_per_second).toFixed(1)} tok/s${trimmed}${limited}`;
+      wrap.appendChild(meta);
+    }
+    if (role === "user") {
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = "You";
+      wrap.appendChild(meta);
+    }
+    article.append(avatar, wrap);
+    els.messages.appendChild(article);
+    scrollToBottom();
+    return article;
+  }
+
+  function appendTyping() {
+    els.empty.hidden = true;
+    const article = document.createElement("article");
+    article.className = "message assistant";
+    article.setAttribute("aria-label", "Assistant is generating a response");
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "V4";
+    avatar.setAttribute("aria-hidden", "true");
+    const wrap = document.createElement("div");
+    wrap.className = "bubble-wrap";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    const typing = document.createElement("span");
+    typing.className = "typing";
+    for (let i = 0; i < 3; i++) typing.appendChild(document.createElement("span"));
+    bubble.appendChild(typing);
+    wrap.appendChild(bubble);
+    article.append(avatar, wrap);
+    els.messages.appendChild(article);
+    scrollToBottom();
+    return article;
+  }
+
+  function readOptions() {
+    const temperature = Math.min(2, Math.max(0, Number(els.temperature.value) || 0));
+    const topP = Math.min(1, Math.max(0.05, Number(els.topP.value) || 0.9));
+    const maxTokens = Math.round(Number(els.maxTokens.value));
+    if (!Number.isFinite(maxTokens) || maxTokens < 16 || maxTokens > 512) {
+      els.maxTokens.focus();
+      throw new Error("Max new tokens must be between 16 and 512.");
+    }
+    return { temperature, top_p: topP, max_new_tokens: maxTokens };
+  }
+
+  async function sendMessage() {
+    if (state.busy) return;
+    const text = els.prompt.value.trim();
+    if (!text) return;
+    let options;
+    try { options = readOptions(); } catch (error) { appendMessage("error", error.message); return; }
+    const history = state.messages.concat([{ role: "user", content: text }]);
+    const userNode = appendMessage("user", text);
+    els.prompt.value = "";
+    autoGrow();
+    setBusy(true);
+    const typing = appendTyping();
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history, options })
+      });
+      let payload;
+      try { payload = await response.json(); } catch (_) { throw new Error(`Server returned HTTP ${response.status}.`); }
+      if (!response.ok) throw new Error(payload.error || `Server returned HTTP ${response.status}.`);
+      typing.remove();
+      state.messages = history.concat([{ role: "assistant", content: payload.reply }]);
+      appendMessage("assistant", payload.reply, payload.usage);
+    } catch (error) {
+      typing.remove();
+      userNode.remove();
+      els.prompt.value = text;
+      appendMessage("error", `Could not get an answer: ${error.message}`);
+    } finally {
+      setBusy(false);
+      autoGrow();
+      els.prompt.focus();
+    }
+  }
+
+  els.composer.addEventListener("submit", (event) => { event.preventDefault(); sendMessage(); });
+  els.prompt.addEventListener("input", autoGrow);
+  els.prompt.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+  els.temperature.addEventListener("input", updateTemperatureLabel);
+  els.topP.addEventListener("input", updateTemperatureLabel);
+  els.clear.addEventListener("click", () => {
+    if (state.busy) return;
+    state.messages = [];
+    els.messages.replaceChildren();
+    els.empty.hidden = false;
+    els.prompt.focus();
+  });
+  updateTemperatureLabel();
+  setBusy(false);
+  fetch("/api/status")
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then(applyInfo)
+    .catch((error) => {
+      els.statusDot.classList.remove("loading");
+      els.modeText.textContent = "Status unavailable";
+      els.modePill.title = error.message;
+    });
+})();
+</script>
+</body>
+</html>

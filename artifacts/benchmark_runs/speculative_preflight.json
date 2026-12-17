@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "checked_at_utc": "2026-12-17T21:03:16+00:00",
+  "execution_status": "blocked_before_model_load",
+  "blockers": [
+    "Required Python module 'torch' is not installed in this interpreter.",
+    "Required Python module 'transformers' is not installed in this interpreter.",
+    "Required Python module 'accelerate' is not installed in this interpreter.",
+    "Detected GPU has 4.00 GiB, below the conservative 8 GiB planning floor for loading target and draft together; use the planned T4/A100 runtime."
+  ],
+  "runtime": {
+    "python_version": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_executable": "C:\\Users\\Asus\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "modules_available": {
+      "torch": false,
+      "transformers": false,
+      "accelerate": false
+    },
+    "package_versions": {
+      "torch": null,
+      "transformers": null,
+      "accelerate": null
+    },
+    "torch_runtime": null,
+    "nvidia_smi_gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1650",
+        "memory_total_mib": 4096.0,
+        "memory_free_mib": 3935.0,
+        "memory_total_gib": 4.0,
+        "memory_free_gib": 3.84,
+        "driver_version": "610.91",
+        "compute_capability": "7.5"
+      }
+    ]
+  },
+  "prompt_registry": {
+    "path": "prompts/baseline_prompts.json",
+    "sha256": "cbd8031073790f5e9834d224f596c2777ea401c80593515614e534171a530e27",
+    "prompt_count": 3,
+    "ids": [
+      "B01",
+      "B02",
+      "B03"
+    ]
+  },
+  "planned_models": {
+    "target": {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parameter_count_pinned": 1543714304,
+      "dtype": "bfloat16"
+    },
+    "draft": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "parameter_count_pinned": 494032768,
+      "dtype": "bfloat16"
+    },
+    "same_tokenizer_family_expected": true,
+    "both_on_same_cuda_device": true
+  },
+  "memory_estimate": {
+    "target_bf16_weights_gib": 2.875,
+    "draft_bf16_weights_gib": 0.92,
+    "combined_bf16_weights_gib": 3.796,
+    "note": "Weights only; excludes KV cache, temporary logits/activations, and CUDA context."
+  },
+  "planned_benchmark": {
+    "prompts": 3,
+    "max_new_tokens": 150,
+    "decoding": "greedy: do_sample=False, num_beams=1, repetition_penalty=1.0",
+    "seed": 42,
+    "runs_per_condition": 1,
+    "timed_runs": 6,
+    "modes": [
+      "target_only_bf16",
+      "speculative_bf16"
+    ],
+    "adapter_loaded": false,
+    "base_pre_adaptation_models": true,
+    "assistant_model_argument": "assistant_model=draft_model",
+    "num_assistant_tokens": 5,
+    "warmup_runs": 2,
+    "warmup_excluded_from_measurement": true,
+    "timing_scope": "Only model.generate() after CUDA synchronisation; model loading, tokenization, warm-up, and prompt rendering excluded.",
+    "quality_check": "Compare generated token IDs and decoded raw text exactly for each prompt; report any difference rather than assuming equivalence."
+  },
+  "existing_outputs": [],
+  "overwrite_requested": false
+}

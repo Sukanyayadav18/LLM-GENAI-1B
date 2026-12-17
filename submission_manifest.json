@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.0",
+  "package_name": "Assignment1B_V4_Submission",
+  "built_at_utc": "2026-12-17T22:20:19+00:00",
+  "builder": "scripts/build_submission.py",
+  "submission_state": "partial_gpu_results_pending",
+  "ready_as_complete_graded_submission": false,
+  "required_deliverables": [
+    {
+      "requirement": "python_notebook_with_output",
+      "path": "assignment1b.ipynb",
+      "present": true,
+      "bytes": 77475,
+      "sha256": "6d26da6903221972e88e54c2a6f6b45869d3c05ede42051bd3ab4ec1ebe237b0"
+    },
+    {
+      "requirement": "html_export_with_output",
+      "path": "assignment1b.html",
+      "present": true,
+      "bytes": 106023,
+      "sha256": "3663f7bf3a3ea47990b5fbe69198f55c02bbcf9699f37c775e70bcf4c5cc1f2e"
+    },
+    {
+      "requirement": "instruction_dataset_jsonl",
+      "path": "instruction_dataset.jsonl",
+      "present": true,
+      "bytes": 55429,
+      "sha256": "300ba3107ae3a81c4e248ed2856a520e7b6cb9b348e3c2f28f7311335eb6d56d"
+    },
+    {
+      "requirement": "cleaned_domain_corpus_directory",
+      "path": "domain_corpus",
+      "present": true,
+      "file_count": 7,
+      "files": [
+        "domain_corpus/cdc_sti_2021.txt",
+        "domain_corpus/icmr_t1dm_2022.txt",
+        "domain_corpus/icmr_t2dm_2018.txt",
+        "domain_corpus/nice_ng136_hypertension.txt",
+        "domain_corpus/nice_ng250_pneumonia.txt",
+        "domain_corpus/nice_ng28_t2dm.txt",
+        "domain_corpus/who_aware_2022.txt"
+      ],
+      "total_bytes": 3602050
+    }
+  ],
+  "gpu_stage_evidence": [
+    {
+      "stage": "Baseline bfloat16 (A2)",
+      "preflight_path": "artifacts/baseline/preflight.json",
+      "report_path": "artifacts/reports/baseline_report.md",
+      "measured_report_present": false,
+      "preflight_status": "blocked_before_model_load"
+    },
+    {
+      "stage": "QLoRA Adapter B (B2)",
+      "preflight_path": "artifacts/training/preflight.json",
+      "report_path": "artifacts/reports/qlora_training.md",
+      "measured_report_present": false,
+      "preflight_status": "blocked_before_model_load"
+    },
+    {
+      "stage": "Adapter comparison (B3)",
+      "preflight_path": "artifacts/evaluation/preflight.json",
+      "report_path": "artifacts/reports/adapter_evaluation.md",
+      "measured_report_present": false,
+      "preflight_status": "blocked_before_model_load"
+    },
+    {
+      "stage": "Decoding benchmark (C1)",
+      "preflight_path": "artifacts/benchmark_runs/decoding_preflight.json",
+      "report_path": "artifacts/reports/decoding_comparison.md",
+      "measured_report_present": false,
+      "preflight_status": "blocked_before_model_load"
+    },
+    {
+      "stage": "Speculative decoding (C2)",
+      "preflight_path": "artifacts/benchmark_runs/speculative_preflight.json",
+      "report_path": "artifacts/reports/speculative_decoding.md",
+      "measured_report_present": false,
+      "preflight_status": "blocked_before_model_load"
+    },
+    {
+      "stage": "Quantization and cost (C3)",
+      "preflight_path": "artifacts/benchmark_runs/quantization_preflight.json",
+      "report_path": "artifacts/reports/quantization_cost.md",
+      "measured_report_present": false,
+      "preflight_status": "blocked_before_model_load"
+    }
+  ],
+  "manual_review_artifacts": [
+    {
+      "name": "adapter_evaluation",
+      "path": "artifacts/evaluation/qualitative_review_template.json",
+      "present": false
+    },
+    {
+      "name": "deployment_analysis",
+      "path": "artifacts/benchmark_runs/deployment_analysis_template.json",
+      "present": false
+    },
+    {
+      "name": "speculative_observations",
+      "path": "artifacts/benchmark_runs/speculative_observations_template.json",
+      "present": false
+    },
+    {
+      "name": "production_quality",
+      "path": "artifacts/benchmark_runs/production_quality_review_template.json",
+      "present": false
+    }
+  ],
+  "outstanding_items": [
+    "Measured GPU report missing: Baseline bfloat16 (A2)",
+    "Measured GPU report missing: QLoRA Adapter B (B2)",
+    "Measured GPU report missing: Adapter comparison (B3)",
+    "Measured GPU report missing: Decoding benchmark (C1)",
+    "Measured GPU report missing: Speculative decoding (C2)",
+    "Measured GPU report missing: Quantization and cost (C3)",
+    "Manual review/recommendation pending: adapter_evaluation",
+    "Manual review/recommendation pending: deployment_analysis",
+    "Manual review/recommendation pending: speculative_observations",
+    "Manual review/recommendation pending: production_quality"
+  ],
+  "file_count_excluding_this_manifest": 66,
+  "total_bytes_excluding_this_manifest": 4869433,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 297,
+      "sha256": "78084fe0d21190eeaa5cfa08f655c07e13457edd4e6a4bf59f4c05de9807b9c1"
+    },
+    {
+      "path": "artifacts/adapter_b/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/baseline/preflight.json",
+      "bytes": 2706,
+      "sha256": "99b0698d800dbb6b23a3c72f9c610bfd8ff41282f1bf035865a903addbde9ff2"
+    },
+    {
+      "path": "artifacts/benchmark_runs/decoding_preflight.json",
+      "bytes": 4389,
+      "sha256": "c7b88174b305d08b6c4af1393dc3d971562ab83e81a8bb16604fe98ff11f0c79"
+    },
+    {
+      "path": "artifacts/benchmark_runs/quantization_preflight.json",
+      "bytes": 4205,
+      "sha256": "ce8921030e39fd17ce3db56dafad745f647765332eb67a053bc86178fd93dfba"
+    },
+    {
+      "path": "artifacts/benchmark_runs/speculative_preflight.json",
+      "bytes": 3264,
+      "sha256": "2e92e706269c2d2923e3ef4328e58be1ffd505b8d256a1205276ad59aa66f376"
+    },
+    {
+      "path": "artifacts/evaluation/preflight.json",
+      "bytes": 3312,
+      "sha256": "d14f3a3c296587905b1c338970636224816ee026c9cfb771580cf1aaae91508e"
+    },
+    {
+      "path": "artifacts/manifests/cleaned_corpus_manifest.csv",
+      "bytes": 2218,
+      "sha256": "9c4c670d8a5e0a9044e5543bbb72fb42b52236354bbdec02c769d26e4d702324"
+    },
+    {
+      "path": "artifacts/manifests/cleaning_stages.csv",
+      "bytes": 322,
+      "sha256": "00a06e5fa1d611c659891397c77c6017fb2d9890832bd85a4fd167c0dc31bc3e"
+    },
+    {
+      "path": "artifacts/manifests/corpus_cleaning.json",
+      "bytes": 59770,
+      "sha256": "336f747e0e25a474d4335da7bac1a7a08f2d0433ff4e918c12512dfbfbbac807"
+    },
+    {
+      "path": "artifacts/manifests/dataset_audit.json",
+      "bytes": 7010,
+      "sha256": "4c7f51ba3acb4425d84a194c6bd5801bf943eb50fac0c7622d73f570c4166406"
+    },
+    {
+      "path": "artifacts/manifests/dataset_rows.csv",
+      "bytes": 31328,
+      "sha256": "21c761faf270f1b3df3f7371615b62a1b0c4e26e0d2381aa421cb24f17126c65"
+    },
+    {
+      "path": "artifacts/manifests/extracted_pages.csv",
+      "bytes": 49752,
+      "sha256": "1a6af401b27093170615a9f80b5a3b5aa41a877ede6a32f7fde0b554120ce4b0"
+    },
+    {
+      "path": "artifacts/manifests/page_disposition.csv",
+      "bytes": 59434,
+      "sha256": "f93e1d248d543d2c93790cb26558f3e342f9384b2f2418716e68f30f64479453"
+    },
+    {
+      "path": "artifacts/manifests/source_manifest.csv",
+      "bytes": 6327,
+      "sha256": "5d314bf052faf8074e360eb5e7ef033581d945608991135f39a606cecb878c6f"
+    },
+    {
+      "path": "artifacts/manifests/source_manifest.json",
+      "bytes": 15899,
+      "sha256": "08ded6ce86c5970db4a571883c08a7df99f6119811134e735d3cda3c1d409c9a"
+    },
+    {
+      "path": "artifacts/manifests/spot_check_sample.json",
+      "bytes": 16542,
+      "sha256": "5f65cb2832eb429bce050e875838ad712cf9ab3d80e89102c8b48b4d1bab8509"
+    },
+    {
+      "path": "artifacts/reports/corpus_cleaning.md",
+      "bytes": 13605,
+      "sha256": "cf9e1499dc4a26f66dceacd85385d1b721b19409cfc5cfab3e1f3e126b3c43fe"
+    },
+    {
+      "path": "artifacts/reports/dataset_quality.md",
+      "bytes": 8462,
+      "sha256": "9f076418a8d63855bfc5a38ec3429fcb30f1ec6f437404a0f9856240ddcadaff"
+    },
+    {
+      "path": "artifacts/reports/environment.json",
+      "bytes": 21263,
+      "sha256": "425cad70c08f98a2034d8fe5e662ab817998c9009d48243026b8bc934ad21c2b"
+    },
+    {
+      "path": "artifacts/reports/environment.md",
+      "bytes": 3180,
+      "sha256": "8b1570cc41c2f1f954422e220a4e4574e3d84941e243bbfada64bbdae581caac"
+    },
+    {
+      "path": "artifacts/reports/extraction_summary.json",
+      "bytes": 4721,
+      "sha256": "c3b746393cf83aa3707cf3a519e8d422a02c4b57b911281554e7954c5420e353"
+    },
+    {
+      "path": "artifacts/reports/source_intake.md",
+      "bytes": 5661,
+      "sha256": "41fc0d5f5726615a0b48fe7c83a071de5f29abafe8a2b9d13f3f14316ac79cb6"
+    },
+    {
+      "path": "artifacts/reports/spot_check.md",
+      "bytes": 6766,
+      "sha256": "22e572a82f74a2e9bed50c8d31ec978ea6e6853c9d78793a8fafb55378aa2cac"
+    },
+    {
+      "path": "artifacts/reports/tokenizer_length_audit.json",
+      "bytes": 10899,
+      "sha256": "8c00d406cc915d8d80517b871f5c7b6e008534be1e0d43d8029c5644312839e3"
+    },
+    {
+      "path": "artifacts/training/preflight.json",
+      "bytes": 3436,
+      "sha256": "3729e8b5603f62d0375f16a095b69ca2d03e566e89cd5fd7b2cb54db62d43266"
+    },
+    {
+      "path": "assignment1b.html",
+      "bytes": 106023,
+      "sha256": "3663f7bf3a3ea47990b5fbe69198f55c02bbcf9699f37c775e70bcf4c5cc1f2e"
+    },
+    {
+      "path": "assignment1b.ipynb",
+      "bytes": 77475,
+      "sha256": "6d26da6903221972e88e54c2a6f6b45869d3c05ede42051bd3ab4ec1ebe237b0"
+    },
+    {
+      "path": "chat_app.py",
+      "bytes": 33981,
+      "sha256": "b5c446a07e8e9741ee91b30d1ba4d1e63a356300ed8a04f94614a4a11fea7ffa"
+    },
+    {
+      "path": "chat_ui.html",
+      "bytes": 22468,
+      "sha256": "c20efd29acb50ce54f8c722587d4c8a8f87f0533a5a46217b486c07bdb74304e"
+    },
+    {
+      "path": "config.py",
+      "bytes": 16608,
+      "sha256": "1aebaaea7658a087d163b1a404b79ead5fdb1e1d8880274d6686c7f2f2858879"
+    },
+    {
+      "path": "data/authored_pairs.json",
+      "bytes": 54111,
+      "sha256": "9a4928c9d537aba6b4db7e7ad2537c915037aeb21faf42cedc56784eff28c95e"
+    },
+    {
+      "path": "data/eval.jsonl",
+      "bytes": 10513,
+      "sha256": "8d3526330a2aa73ec76ed31cd39bab90cefe635c53132fdd5f9bb8905084a381"
+    },
+    {
+      "path": "data/train.jsonl",
+      "bytes": 44916,
+      "sha256": "224dde1d8ae8d4ff8bdeb287ba9c475b3165d979085ec0ec282a6d83e40088b1"
+    },
+    {
+      "path": "domain_corpus/cdc_sti_2021.txt",
+      "bytes": 1117873,
+      "sha256": "e6c5d9424f44d0963f2891f757e47c2ea430b743f5864df7a9d80d87575b5543"
+    },
+    {
+      "path": "domain_corpus/icmr_t1dm_2022.txt",
+      "bytes": 525141,
+      "sha256": "86cee04f535f922f3c8e913b4cad5b9f978ba2b4ce553ced2c5f1b299c134e17"
+    },
+    {
+      "path": "domain_corpus/icmr_t2dm_2018.txt",
+      "bytes": 99612,
+      "sha256": "7526a5b2eb5bbe63e0a1909b0f2b261da4e0f4549adbe73d25e3abddcb43e199"
+    },
+    {
+      "path": "domain_corpus/nice_ng136_hypertension.txt",
+      "bytes": 97152,
+      "sha256": "81158628ceebdb3c45376c348fd5c71e0ed018369665f360fb32d9e8189641b5"
+    },
+    {
+      "path": "domain_corpus/nice_ng250_pneumonia.txt",
+      "bytes": 99813,
+      "sha256": "cdbf0647b500acb45dc0d734966f434aca7780f593ab4568ff762b9eeaccae81"
+    },
+    {
+      "path": "domain_corpus/nice_ng28_t2dm.txt",
+      "bytes": 209384,
+      "sha256": "bb490ec959633ea8b47368e35100ac932c49b486e88bc9c270cccab1af9de3bd"
+    },
+    {
+      "path": "domain_corpus/who_aware_2022.txt",
+      "bytes": 1453075,
+      "sha256": "0f08eff720a6a7f30004600fe1d81e9588937ec23ece1c27ccd0afd9ab313ea8"
+    },
+    {
+      "path": "instruction_dataset.jsonl",
+      "bytes": 55429,
+      "sha256": "300ba3107ae3a81c4e248ed2856a520e7b6cb9b348e3c2f28f7311335eb6d56d"
+    },
+    {
+      "path": "prompts/baseline_prompts.json",
+      "bytes": 5393,
+      "sha256": "cbd8031073790f5e9834d224f596c2777ea401c80593515614e534171a530e27"
+    },
+    {
+      "path": "prompts/production_prompts.json",
+      "bytes": 4730,
+      "sha256": "4f63a0370288b706a42c3655204f8c29f7a9782b6abb88fcd06f030bd6fa4905"
+    },
+    {
+      "path": "prompts/README.md",
+      "bytes": 1997,
+      "sha256": "7b4118783d0615effd6f74fdfe4bc115fe3933ae379a0a8f0f3122b827336877"
+    },
+    {
+      "path": "README.md",
+      "bytes": 49143,
+      "sha256": "ea94157a3d72a32b3b9271d3f6f8e301b8e29c79fd5d1329f25848440beeec89"
+    },
+    {
+      "path": "reproducibility.py",
+      "bytes": 2387,
+      "sha256": "0b7f738819fd7e96e8f5e72bcd678ec589fe95ca83386477da836ba1feb5805d"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 746,
+      "sha256": "9e88d5ebd609ff9d4140785b8c249cc8682ba7024dd4a9c6bfd9a77950b04cb8"
+    },
+    {
+      "path": "run_chat_linux.sh",
+      "bytes": 1957,
+      "sha256": "eb2b661eae1306f32fb92044dab296e36c65dd3f9525fd27e2a9baca020e51c6"
+    },
+    {
+      "path": "run_chat_windows.cmd",
+      "bytes": 2287,
+      "sha256": "8233c7d2ff54be9d42a933e858a51804b2fd1c0b8c1b852b8a024c9743c044d2"
+    },
+    {
+      "path": "scripts/acquire_sources.py",
+      "bytes": 20857,
+      "sha256": "4f6b3a047cec4fce8cac9a5832d5c33603a7a86ee74e6ca666e6ab4bf9828095"
+    },
+    {
+      "path": "scripts/audit_token_lengths.py",
+      "bytes": 3970,
+      "sha256": "daedecfbb139fa5f8e46bf759e3f21cb46fc85d4f4aeaa50d7fd9fa96d348622"
+    },
+    {
+      "path": "scripts/benchmark_decoding.py",
+      "bytes": 31802,
+      "sha256": "8b6bc69299ae029b995a73df1084c01bc065c4e0cdd8aad0f4c3de0866c87e2d"
+    },
+    {
+      "path": "scripts/benchmark_quantization_cost.py",
+      "bytes": 50466,
+      "sha256": "5100807855ac463a7d3faaf6e8e7da7c937ceb7ab13745f257ee0c23e3132af5"
+    },
+    {
+      "path": "scripts/benchmark_speculative.py",
+      "bytes": 42811,
+      "sha256": "eee4b8a1fc2bbbc8ab820961042c39e315497390577f8c2ce33d6a853d99375d"
+    },
+    {
+      "path": "scripts/build_instruction_dataset.py",
+      "bytes": 36878,
+      "sha256": "b4fb1c150320b65fac184bca13111a4ec67976c38658a8262ee236ab812f3623"
+    },
+    {
+      "path": "scripts/build_notebook.py",
+      "bytes": 41190,
+      "sha256": "e4aa3ae86cabdfa330f937ddb96a6b427cc1f228174917b2424cdf11b85910e0"
+    },
+    {
+      "path": "scripts/build_submission.py",
+      "bytes": 14636,
+      "sha256": "285ebeecd9829bc67a91ef454f755bc0244363435ce503eb79ef47f2325ff69a"
+    },
+    {
+      "path": "scripts/clean_corpus.py",
+      "bytes": 47319,
+      "sha256": "9aafd97904e07682e1dde55a4ad57264be1a51e90503750f99fc626a0228e493"
+    },
+    {
+      "path": "scripts/environment_check.py",
+      "bytes": 18720,
+      "sha256": "f4f5752f166f8d8cb89ab58dbf76d01fdba677be5839046b3d17fd9e0eb6e8fe"
+    },
+    {
+      "path": "scripts/evaluate_adapter.py",
+      "bytes": 37173,
+      "sha256": "79863c344cf4d90c3cab0bb6c3394cb45a617c1da7a2df5ce1fc9de1759f4b86"
+    },
+    {
+      "path": "scripts/extract_pdf_text.py",
+      "bytes": 9932,
+      "sha256": "ca454a6345a0dfc1467512c88f012b13892095a3b9708de24dd16010530ad825"
+    },
+    {
+      "path": "scripts/run_baseline.py",
+      "bytes": 29336,
+      "sha256": "aeff5c51ff17c635d241668e4dd2bda08653e90e7befde5c03a7ad5c2ea05791"
+    },
+    {
+      "path": "scripts/train_adapter.py",
+      "bytes": 33199,
+      "sha256": "85d7fa578927a990b59e8f0ea6442c120c0bb465682aa2d6a0833e197490e3f2"
+    },
+    {
+      "path": "source_catalog.json",
+      "bytes": 10007,
+      "sha256": "b2ec3dcd743875a45a11f618528af6c87ba47d1e96dd96ced480e592b8e8ffc8"
+    },
+    {
+      "path": "SUBMISSION_STATUS.md",
+      "bytes": 4155,
+      "sha256": "811d10de658a14b6a7c17816edea5959c0f42c01b5e670df7f6137ee564fd5b8"
+    }
+  ],
+  "notes": [
+    "Completed local stages have actual outputs and reports included.",
+    "GPU-dependent stages are explicitly pending in the notebook/HTML; no values are simulated.",
+    "Rerun scripts/build_submission.py after real GPU reports and manual reviews exist."
+  ]
+}

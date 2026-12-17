@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "seed": 20261218,
+  "count": 15,
+  "sampling": "random without replacement from all 50 finalized rows",
+  "instructions": "Review each answer against the cited cleaned pages. Check factual correctness, completeness, own-words phrasing, disclaimer presence. Read the actual page text, not only the evidence quotations.",
+  "rows": [
+    {
+      "id": "V4-001",
+      "source_id": "who_aware_2022",
+      "evidence_pages": [
+        166
+      ],
+      "question_type": "factual",
+      "instruction": "According to the WHO AWaRe antibiotic book, how long should an adult with mild community-acquired pneumonia managed in primary care be treated, and when should a longer course be considered?",
+      "response": "For an adult with mild community-acquired pneumonia in primary care, the WHO AWaRe book recommends treating for 5 days. Longer treatment should be considered if the disease is severe or the patient is not clinically stable at day 5. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "Treat for 5 days",
+        "If severe disease, consider longer treatment and look for complications such as empyema, if patient not clinically stable at day 5"
+      ]
+    },
+    {
+      "id": "V4-003",
+      "source_id": "who_aware_2022",
+      "evidence_pages": [
+        17
+      ],
+      "question_type": "factual",
+      "instruction": "What is the stated aim and scope of the WHO AWaRe antibiotic book?",
+      "response": "The AWaRe book aims to give health care workers concise clinical guidance on managing common infections, including when antibiotics are not appropriate. It covers empiric antibiotic choice, dosage and treatment duration for likely bacterial pathogens in adults and children across primary care and hospital settings. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "The aim of the AWaRe book is to provide short, clinical guidance on the management of common infections",
+        "Guidance is given on the choice of antibiotics that should be used to treat the most likely bacterial pathogens",
+        "in adults and children, the dosage and the treatment duration",
+        "both the primary health care and the facility/hospital setting"
+      ]
+    },
+    {
+      "id": "V4-010",
+      "source_id": "who_aware_2022",
+      "evidence_pages": [
+        52,
+        55
+      ],
+      "question_type": "comparative",
+      "instruction": "According to the WHO AWaRe book, when can acute otitis media in a child be managed symptomatically, and when should antibiotics be considered?",
+      "response": "Most children with acute otitis media, especially those older than 2 years with mild illness, can be managed symptomatically without antibiotics while symptoms are monitored. Antibiotics should be considered for severe symptoms, immunocompromised children, or bilateral acute otitis media in children younger than 2 years. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "Antibiotics are not needed for most cases.",
+        "Symptomatic treatment alone (pain and fever control with close follow up) is appropriate in mild cases especially in children > 2 years.",
+        "Antibiotic treatment could be considered in selected cases (e.g. severe symptoms, immunosuppression or bilateral otitis in children < 2 years).",
+        "Bilateral acute otitis media in children <2 years"
+      ]
+    },
+    {
+      "id": "V4-013",
+      "source_id": "nice_ng250_pneumonia",
+      "evidence_pages": [
+        17
+      ],
+      "question_type": "procedural",
+      "instruction": "When a person is started on intravenous antibiotics for pneumonia, when should treatment be reviewed under NICE NG250, and what should be considered?",
+      "response": "When a person is started on intravenous antibiotics for pneumonia, NICE NG250 says their treatment should be reviewed by 48 hours. If it is possible and clinically appropriate, clinicians should consider stepping down to oral antibiotics to complete the course. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "If intravenous antibiotics are given, review by 48 hours and, if possible, consider switching to oral antibiotics to complete the course."
+      ]
+    },
+    {
+      "id": "V4-017",
+      "source_id": "nice_ng250_pneumonia",
+      "evidence_pages": [
+        20
+      ],
+      "question_type": "factual",
+      "instruction": "For an adult with low-severity community-acquired pneumonia who is allergic to penicillin or cannot take amoxicillin, what alternative oral antibiotic and regimen does NICE NG250 list?",
+      "response": "For adults with low-severity community-acquired pneumonia who are allergic to penicillin or cannot take amoxicillin, NICE NG250 lists doxycycline as an alternative oral option. The regimen is 200 mg on the first day, then 100 mg once daily for the next four days, giving a 5-day total course. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "Low-severity disease: alternative oral antibiotics for penicillin allergy",
+        "Doxycycline:",
+        "200 mg on first day, then 100 mg once a day for",
+        "Treatment based on disease severity and suitability Antibiotic, dosage and course length"
+      ]
+    },
+    {
+      "id": "V4-018",
+      "source_id": "nice_ng136_hypertension",
+      "evidence_pages": [
+        33
+      ],
+      "question_type": "factual",
+      "instruction": "For an adult younger than 55 without type 2 diabetes who is not of Black African or African–Caribbean family origin, which blood-pressure medicines does NICE NG136 recommend starting as step 1 treatment?",
+      "response": "For this group, NICE NG136 recommends starting step 1 treatment with an ACE inhibitor or an angiotensin II receptor blocker (ARB). When cough makes an ACE inhibitor unsuitable, an ARB should be offered instead. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "Offer an ACE inhibitor or an ARB to adults starting step 1 antihypertensive",
+        "are aged under 55 but not of Black African or African–Caribbean family origin.",
+        "If an ACE inhibitor is not tolerated, for example because of cough, offer an ARB to treat hypertension."
+      ]
+    },
+    {
+      "id": "V4-019",
+      "source_id": "nice_ng136_hypertension",
+      "evidence_pages": [
+        9
+      ],
+      "question_type": "procedural",
+      "instruction": "What schedule and recording rules does NICE NG136 specify when home blood pressure monitoring is used to confirm a diagnosis of hypertension?",
+      "response": "When using home blood pressure monitoring to confirm hypertension, NICE NG136 requires two consecutive readings taken at least 1 minute apart with the person seated, twice daily and ideally morning and evening. Record for at least 4 days, ideally 7 days, then discard day-one measurements and average the rest. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "for each blood pressure recording, 2 consecutive measurements are taken, at least 1 minute apart and with the person seated",
+        "blood pressure is recorded twice daily, ideally in the morning and evening",
+        "blood pressure recording continues for at least 4 days, ideally for 7 days.",
+        "Discard the measurements taken on the first day and use the average value of all the remaining measurements to confirm a diagnosis of hypertension."
+      ]
+    },
+    {
+      "id": "V4-025",
+      "source_id": "nice_ng28_t2dm",
+      "evidence_pages": [
+        13
+      ],
+      "question_type": "factual",
+      "instruction": "For adults with type 2 diabetes managed by healthy eating and exercise, with or without an initial medicine that does not cause hypoglycaemia, what HbA1c target does NICE NG28 recommend aiming for?",
+      "response": "NICE NG28 advises supporting these adults toward an HbA1c of 48 mmol/mol, which is 6.5%. The target should be individualised and agreed with the person, alongside healthy-living advice and medicines to help reach it. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia",
+        "support them to aim for an HbA1c level of 48 mmol/mol (6.5%).",
+        "Discuss and agree an individual HbA1c target with adults with type 2 diabetes"
+      ]
+    },
+    {
+      "id": "V4-027",
+      "source_id": "nice_ng28_t2dm",
+      "evidence_pages": [
+        13
+      ],
+      "question_type": "procedural",
+      "instruction": "What should clinicians do when HbA1c is not adequately controlled by an adult's initial type 2 diabetes regimen and reaches 58 mmol/mol or higher under NICE NG28?",
+      "response": "When HbA1c reaches 58 mmol/mol or higher on the initial regimen, NICE NG28 says to reinforce advice about diet, healthy living and medication adherence. Clinicians should support a target of 53 mmol/mol, equivalent to 7.0%, and intensify glucose-lowering medicines. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "In adults with type 2 diabetes, if HbA1c levels are not adequately controlled by the initial medication regimen and rise to 58 mmol/mol (7.5%) or higher:",
+        "reinforce advice about diet, healthy living and adherence to medicines and",
+        "support the person to aim for an HbA1c level of 53 mmol/mol (7.0%) and",
+        "intensify medicines. [2015, amended 2026]"
+      ]
+    },
+    {
+      "id": "V4-029",
+      "source_id": "nice_ng28_t2dm",
+      "evidence_pages": [
+        14,
+        15
+      ],
+      "question_type": "procedural",
+      "instruction": "For adults with type 2 diabetes who do not routinely self-monitor capillary glucose, when does NICE NG28 suggest considering short-term self-monitoring?",
+      "response": "NICE NG28 says to consider short-term capillary glucose self-monitoring when starting oral or intravenous corticosteroids, or when confirming suspected hypoglycaemia. This monitoring is intended to be temporary, and treatment should be reviewed as necessary during this period. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "Consider short-term self-monitoring of capillary blood glucose levels in adults",
+        "reviewing treatment as necessary:",
+        "when starting treatment with oral or intravenous corticosteroids or",
+        "to confirm suspected hypoglycaemia."
+      ]
+    },
+    {
+      "id": "V4-030",
+      "source_id": "nice_ng28_t2dm",
+      "evidence_pages": [
+        13
+      ],
+      "question_type": "comparative",
+      "instruction": "How does NICE NG28's suggested HbA1c target differ between adults whose treatment is not associated with hypoglycaemia and those taking a medicine associated with hypoglycaemia?",
+      "response": "For adults managed with healthy living and diet, with or without an initial medicine not associated with hypoglycaemia, NICE advises aiming for HbA1c 48 mmol/mol (6.5%). For adults taking a medicine associated with hypoglycaemia, it advises a target of 53 mmol/mol (7.0%). This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia",
+        "For adults on a medicine associated with hypoglycaemia, support them to aim for an HbA1c level of 53 mmol/mol (7.0%). [2015, amended 2026]"
+      ]
+    },
+    {
+      "id": "V4-032",
+      "source_id": "icmr_t1dm_2022",
+      "evidence_pages": [
+        9
+      ],
+      "question_type": "factual",
+      "instruction": "According to the ICMR 2022 type 1 diabetes guideline, which blood tests can be used to establish the diagnosis and whose cut-offs are applied?",
+      "response": "The ICMR 2022 guideline states that diagnosis can be established using fasting plasma glucose, an oral glucose tolerance test, HbA1c, or random plasma glucose with characteristic symptoms of hyperglycaemia. It uses the cut-offs recommended by the American Diabetes Association. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "The diagnosis is established based on the tests, fasting plasma glucose (FPG), oral glucose tolerance test (OGTT), glycated hemoglobin (HbA1c) or random plasma glucose",
+        "using cut-offs recommended by American Diabetes Association"
+      ]
+    },
+    {
+      "id": "V4-037",
+      "source_id": "icmr_t1dm_2022",
+      "evidence_pages": [
+        39
+      ],
+      "question_type": "procedural",
+      "instruction": "What should a person using a continuous subcutaneous insulin pump do to guard against ketoacidosis if the pump malfunctions, according to the ICMR 2022 type 1 diabetes guideline?",
+      "response": "Because rapid-acting insulin in the pump lasts only a few hours, interruption from pump failure can lead to ketoacidosis quickly. The guideline therefore advises every pump user to keep backup insulin for subcutaneous injection in case of malfunction. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "may occur rapidly in setting of interruption of insulin supply due to technical failure in CSII",
+        "action of rapid acting insulin used in the pump lasts for only few hours",
+        "a patient using CSII should have back-up insulin for subcutaneous injection in case of pump malfunction."
+      ]
+    },
+    {
+      "id": "V4-047",
+      "source_id": "cdc_sti_2021",
+      "evidence_pages": [
+        44
+      ],
+      "question_type": "factual",
+      "instruction": "What single-dose regimen does CDC recommend for primary or secondary syphilis in adults?",
+      "response": "For primary and secondary syphilis in adults, CDC recommends one intramuscular dose of benzathine penicillin G 2.4 million units. The guideline notes that substantially fewer data support nonpenicillin regimens. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "Benzathine penicillin G 2.4 million units IM in a single dose",
+        "Substantially fewer data are available for nonpenicillin regimens."
+      ]
+    },
+    {
+      "id": "V4-050",
+      "source_id": "cdc_sti_2021",
+      "evidence_pages": [
+        46
+      ],
+      "question_type": "comparative",
+      "instruction": "How do CDC's recommended benzathine penicillin G regimens differ between early latent syphilis and late latent syphilis in adults?",
+      "response": "For early latent syphilis, CDC recommends a single intramuscular dose of benzathine penicillin G 2.4 million units. For late latent syphilis, the total dose is 7.2 million units given as three 2.4-million-unit intramuscular injections at one-week intervals. This output is for educational/reference purposes only and must not replace professional clinical judgment.",
+      "evidence_quotes": [
+        "Early latent syphilis: Benzathine penicillin G 2.4 million units IM in a single dose",
+        "Late latent syphilis: Benzathine penicillin G 7.2 million units total, administered as 3 doses of 2.4 million units IM each at 1-week intervals"
+      ]
+    }
+  ]
+}

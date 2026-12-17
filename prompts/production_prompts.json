@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "production_cost_10",
+  "version": "1.0",
+  "locked": true,
+  "purpose": "Part C3 production-cost benchmark: the 10 held-out evaluation instructions measured under each deployment configuration.",
+  "source": {
+    "dataset_path": "data/eval.jsonl",
+    "split": "eval",
+    "selection": "all 10 held-out evaluation rows; source-grounded manually authored questions not used for training",
+    "responses_included": false
+  },
+  "system_prompt": null,
+  "prompts": [
+    {
+      "id": "V4-001",
+      "prompt": "According to the WHO AWaRe antibiotic book, how long should an adult with mild community-acquired pneumonia managed in primary care be treated, and when should a longer course be considered?",
+      "question_type": "factual",
+      "source_ids": [
+        "who_aware_2022"
+      ],
+      "evidence_pages": [
+        166
+      ],
+      "dataset_row_id": "V4-001",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-009",
+      "prompt": "For adults with community-acquired pneumonia in primary care, how do the WHO AWaRe book's first-choice antibiotics differ between mild-to-moderate cases and severe cases?",
+      "question_type": "comparative",
+      "source_ids": [
+        "who_aware_2022"
+      ],
+      "evidence_pages": [
+        166
+      ],
+      "dataset_row_id": "V4-009",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-011",
+      "prompt": "For an adult with low-severity community-acquired pneumonia, what first-line oral antibiotic regimen and course length does NICE NG250 recommend?",
+      "question_type": "factual",
+      "source_ids": [
+        "nice_ng250_pneumonia"
+      ],
+      "evidence_pages": [
+        19
+      ],
+      "dataset_row_id": "V4-011",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-018",
+      "prompt": "For an adult younger than 55 without type 2 diabetes who is not of Black African or African–Caribbean family origin, which blood-pressure medicines does NICE NG136 recommend starting as step 1 treatment?",
+      "question_type": "factual",
+      "source_ids": [
+        "nice_ng136_hypertension"
+      ],
+      "evidence_pages": [
+        33
+      ],
+      "dataset_row_id": "V4-018",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-025",
+      "prompt": "For adults with type 2 diabetes managed by healthy eating and exercise, with or without an initial medicine that does not cause hypoglycaemia, what HbA1c target does NICE NG28 recommend aiming for?",
+      "question_type": "factual",
+      "source_ids": [
+        "nice_ng28_t2dm"
+      ],
+      "evidence_pages": [
+        13
+      ],
+      "dataset_row_id": "V4-025",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-027",
+      "prompt": "What should clinicians do when HbA1c is not adequately controlled by an adult's initial type 2 diabetes regimen and reaches 58 mmol/mol or higher under NICE NG28?",
+      "question_type": "procedural",
+      "source_ids": [
+        "nice_ng28_t2dm"
+      ],
+      "evidence_pages": [
+        13
+      ],
+      "dataset_row_id": "V4-027",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-035",
+      "prompt": "According to the ICMR 2022 type 1 diabetes guideline, how should hypoglycaemia be treated in a child who can take oral glucose, and what follow-up steps are advised?",
+      "question_type": "procedural",
+      "source_ids": [
+        "icmr_t1dm_2022"
+      ],
+      "evidence_pages": [
+        63
+      ],
+      "dataset_row_id": "V4-035",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-036",
+      "prompt": "What broad management priorities does the ICMR 2022 type 1 diabetes guideline list for diabetic ketoacidosis?",
+      "question_type": "procedural",
+      "source_ids": [
+        "icmr_t1dm_2022"
+      ],
+      "evidence_pages": [
+        55
+      ],
+      "dataset_row_id": "V4-036",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-039",
+      "prompt": "What fasting, glucose-load, HbA1c, and symptom-based thresholds does the ICMR 2018 type 2 diabetes guideline use to diagnose diabetes?",
+      "question_type": "factual",
+      "source_ids": [
+        "icmr_t2dm_2018"
+      ],
+      "evidence_pages": [
+        18
+      ],
+      "dataset_row_id": "V4-039",
+      "dataset_split": "eval"
+    },
+    {
+      "id": "V4-045",
+      "prompt": "What does CDC recommend as the preferred regimen for chlamydial infection in adolescents and adults, and what single-dose macrolide alternative does it list?",
+      "question_type": "factual",
+      "source_ids": [
+        "cdc_sti_2021"
+      ],
+      "evidence_pages": [
+        68
+      ],
+      "dataset_row_id": "V4-045",
+      "dataset_split": "eval"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "checked_at_utc": "2026-12-17T20:45:51+00:00",
+  "execution_status": "blocked_before_model_load",
+  "blockers": [
+    "Required Python module 'torch' is not installed in this interpreter.",
+    "Required Python module 'transformers' is not installed in this interpreter.",
+    "Required Python module 'peft' is not installed in this interpreter.",
+    "Required Python module 'bitsandbytes' is not installed in this interpreter.",
+    "Required Python module 'accelerate' is not installed in this interpreter.",
+    "Detected GPU has less than the conservative 8 GiB QLoRA planning floor for the 1.5B target with optimizer/gradient-checkpointing overhead; use the planned T4/A100 runtime."
+  ],
+  "runtime": {
+    "python_version": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_executable": "C:\\Users\\Asus\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "modules_available": {
+      "torch": false,
+      "transformers": false,
+      "peft": false,
+      "bitsandbytes": false,
+      "accelerate": false
+    },
+    "package_versions": {
+      "torch": null,
+      "transformers": null,
+      "peft": null,
+      "bitsandbytes": null,
+      "accelerate": null
+    },
+    "torch_runtime": null,
+    "nvidia_smi_gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1650",
+        "memory_total_mib": 4096.0,
+        "memory_free_mib": 3935.0,
+        "memory_total_gib": 4.0,
+        "memory_free_gib": 3.84,
+        "driver_version": "610.91",
+        "compute_capability": "7.5"
+      }
+    ]
+  },
+  "data": {
+    "train_path": "data/train.jsonl",
+    "train_rows": 40,
+    "eval_rows": 10,
+    "eval_used_for_optimization": false,
+    "sample_ids": [
+      "V4-002",
+      "V4-003",
+      "V4-004"
+    ],
+    "all_train_rows_have_disclaimer": true,
+    "target_tokenizer_train_length_estimate": {
+      "source": "artifacts/reports/tokenizer_length_audit.json",
+      "tokenizer_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "measurement": "plain instruction+response content tokens excluding chat-template control tokens",
+      "train_examples": 40,
+      "combined_tokens": {
+        "min": 81,
+        "max": 162,
+        "mean": 110.22,
+        "median": 108.0
+      }
+    }
+  },
+  "planned_model": {
+    "target_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "weight_precision": "bfloat16",
+    "quantization": "4-bit NF4"
+  },
+  "planned_adapter": {
+    "name": "B",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "task_type": "CAUSAL_LM"
+  },
+  "planned_training": {
+    "max_seq_length": 1024,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 0.0002,
+    "num_train_epochs": 3,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "max_grad_norm": 0.3,
+    "optimizer": "paged_adamw_8bit",
+    "gradient_checkpointing": true,
+    "effective_batch_size": 4,
+    "planned_optimizer_steps_per_epoch": 10,
+    "planned_total_optimizer_steps": 30,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "seed": 42
+  }
+}

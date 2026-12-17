@@ -1,0 +1,435 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-17T21:18:26+00:00",
+  "project": {
+    "name": "Assignment1B-V4-ClinicalProtocolLookup",
+    "variant": "V4",
+    "domain": "Clinical Protocol Lookup"
+  },
+  "config": {
+    "project_name": "Assignment1B-V4-ClinicalProtocolLookup",
+    "variant": "V4",
+    "domain": "Clinical Protocol Lookup",
+    "seed": 42,
+    "max_new_tokens": 150,
+    "paths": {
+      "root": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions",
+      "domain_corpus": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\domain_corpus",
+      "raw_pdfs": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\data\\raw_pdfs",
+      "raw_text": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\data\\raw_text",
+      "authored_pairs": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\data\\authored_pairs.json",
+      "instruction_dataset": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\instruction_dataset.jsonl",
+      "train_dataset": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\data\\train.jsonl",
+      "eval_dataset": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\data\\eval.jsonl",
+      "dataset_audit_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\dataset_audit.json",
+      "dataset_rows_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\dataset_rows.csv",
+      "spotcheck_sample_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\spot_check_sample.json",
+      "dataset_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\dataset_quality.md",
+      "prompts": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\prompts",
+      "baseline_dir": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\baseline",
+      "baseline_architecture_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\baseline\\architecture.json",
+      "baseline_outputs_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\baseline\\outputs.json",
+      "baseline_outputs_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\baseline\\outputs.csv",
+      "baseline_preflight_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\baseline\\preflight.json",
+      "baseline_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\baseline_report.md",
+      "training_dir": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\training",
+      "training_preflight_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\training\\preflight.json",
+      "training_summary_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\training\\training_summary.json",
+      "training_log_history_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\training\\log_history.json",
+      "training_loss_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\training\\loss_history.csv",
+      "training_tokenized_rows_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\training\\tokenized_rows.csv",
+      "training_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\qlora_training.md",
+      "evaluation_dir": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\evaluation",
+      "adapter_eval_preflight_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\evaluation\\preflight.json",
+      "adapter_outputs_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\evaluation\\adapter_outputs.json",
+      "adapter_outputs_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\evaluation\\adapter_outputs.csv",
+      "comparison_metrics_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\evaluation\\comparison_metrics.json",
+      "comparison_metrics_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\evaluation\\comparison_metrics.csv",
+      "qualitative_review_template_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\evaluation\\qualitative_review_template.json",
+      "adapter_evaluation_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\adapter_evaluation.md",
+      "decoding_preflight_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\decoding_preflight.json",
+      "decoding_outputs_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\decoding_outputs.json",
+      "decoding_runs_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\decoding_runs.csv",
+      "decoding_summary_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\decoding_summary.csv",
+      "decoding_analysis_template_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\deployment_analysis_template.json",
+      "decoding_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\decoding_comparison.md",
+      "speculative_preflight_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\speculative_preflight.json",
+      "speculative_outputs_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\speculative_outputs.json",
+      "speculative_runs_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\speculative_runs.csv",
+      "speculative_summary_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\speculative_summary.csv",
+      "speculative_observations_template_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\speculative_observations_template.json",
+      "speculative_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\speculative_decoding.md",
+      "quantization_preflight_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\quantization_preflight.json",
+      "production_outputs_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\production_outputs.json",
+      "production_runs_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\production_runs.csv",
+      "production_summary_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\production_summary.csv",
+      "production_quality_template_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs\\production_quality_review_template.json",
+      "quantization_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\quantization_cost.md",
+      "source_catalog": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\source_catalog.json",
+      "source_manifest_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\source_manifest.json",
+      "source_manifest_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\source_manifest.csv",
+      "intake_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\source_intake.md",
+      "corpus_report": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports\\corpus_cleaning.md",
+      "cleaning_stats_json": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\corpus_cleaning.json",
+      "cleaning_stages_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\cleaning_stages.csv",
+      "page_disposition_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\page_disposition.csv",
+      "cleaned_manifest_csv": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests\\cleaned_corpus_manifest.csv",
+      "artifacts": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts",
+      "adapter": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\adapter_b",
+      "manifests": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\manifests",
+      "benchmark_runs": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\benchmark_runs",
+      "reports": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\artifacts\\reports"
+    },
+    "execution_profile": {
+      "name": "t4_16gb",
+      "gpu_label": "NVIDIA T4",
+      "vram_gib": 15.0,
+      "hourly_rate_inr": 3.5,
+      "alternative_gpu_label": "NVIDIA A100",
+      "alternative_hourly_rate_inr": 12.0
+    },
+    "model": {
+      "target_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "target_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "target_num_parameters": 1543714304,
+      "draft_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "draft_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "draft_num_parameters": 494032768,
+      "tokenizer_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dtype": "bfloat16",
+      "quantization": "nf4",
+      "trust_remote_code": false,
+      "use_native_chat_template": true,
+      "system_prompt_for_baseline": false
+    },
+    "adapter": {
+      "name": "B",
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "lora_dropout": 0.05,
+      "bias": "none",
+      "task_type": "CAUSAL_LM"
+    },
+    "training": {
+      "max_seq_length": 1024,
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 0.0002,
+      "num_train_epochs": 3,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.05,
+      "max_grad_norm": 0.3,
+      "optimizer": "paged_adamw_8bit",
+      "gradient_checkpointing": true
+    },
+    "dataset": {
+      "expected_pairs": 50,
+      "train_fraction": 0.8,
+      "train_count": 40,
+      "eval_count": 10,
+      "split_seed": 42,
+      "min_response_words": 30,
+      "min_substantive_sentences": 1,
+      "max_substantive_sentences": 3,
+      "max_verbatim_word_ngram": 8,
+      "max_template_share": 0.2,
+      "spotcheck_count": 15,
+      "spotcheck_seed": 20261218,
+      "question_types": [
+        "factual",
+        "procedural",
+        "comparative"
+      ],
+      "disclaimer": "This output is for educational/reference purposes only and must not replace professional clinical judgment."
+    },
+    "prompts": {
+      "baseline_count": 3,
+      "production_count": 10,
+      "baseline_registry": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\prompts\\baseline_prompts.json",
+      "production_registry": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\prompts\\production_prompts.json"
+    },
+    "corpus": {
+      "min_document_word_tokens": 2000,
+      "min_page_word_tokens": 30,
+      "shingle_size_words": 5,
+      "page_minhash_k": 64,
+      "document_minhash_k": 256,
+      "minhash_candidate_floor": 0.45,
+      "near_duplicate_jaccard_threshold": 0.95,
+      "language_code": "en",
+      "language_windows": 5,
+      "language_window_chars": 6000,
+      "min_english_windows": 3,
+      "min_mean_language_probability": 0.8
+    },
+    "decoding": [
+      {
+        "name": "greedy",
+        "do_sample": false,
+        "num_beams": 1,
+        "top_k": 0,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1
+      },
+      {
+        "name": "beam_search",
+        "do_sample": false,
+        "num_beams": 4,
+        "top_k": 0,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1
+      },
+      {
+        "name": "top_k",
+        "do_sample": true,
+        "num_beams": 1,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1
+      },
+      {
+        "name": "top_p",
+        "do_sample": true,
+        "num_beams": 1,
+        "top_k": 0,
+        "top_p": 0.9,
+        "temperature": 1.0,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1
+      },
+      {
+        "name": "temperature_low_0p3",
+        "do_sample": true,
+        "num_beams": 1,
+        "top_k": 0,
+        "top_p": 1.0,
+        "temperature": 0.3,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1
+      },
+      {
+        "name": "temperature_medium_0p7",
+        "do_sample": true,
+        "num_beams": 1,
+        "top_k": 0,
+        "top_p": 1.0,
+        "temperature": 0.7,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1
+      },
+      {
+        "name": "temperature_high_1p2",
+        "do_sample": true,
+        "num_beams": 1,
+        "top_k": 0,
+        "top_p": 1.0,
+        "temperature": 1.2,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1
+      }
+    ]
+  },
+  "config_file": "C:\\Users\\Asus\\OneDrive\\Documents\\Sukanya\\MTech\\Sem-3\\LLM for AI\\Assignment1\\Solutions\\config.py",
+  "runtime": {
+    "python": {
+      "version": "3.12.14",
+      "implementation": "CPython",
+      "compiler": "MSC v.1944 64 bit (AMD64)",
+      "executable": "C:\\Users\\Asus\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe"
+    },
+    "platform": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26300",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel"
+    },
+    "cpu_count": 8,
+    "memory": {
+      "total_gib": 15.84,
+      "available_gib": 3.37,
+      "source": "Windows GlobalMemoryStatusEx"
+    },
+    "disk": {
+      "total_gib": 453.27,
+      "free_gib": 267.65,
+      "used_gib": 185.61
+    },
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1650",
+        "memory_total_mib": 4096,
+        "memory_free_mib": 3935,
+        "memory_total_gib": 4.0,
+        "memory_free_gib": 3.84,
+        "driver_version": "610.91",
+        "compute_capability": "7.5"
+      }
+    ],
+    "nvcc": null
+  },
+  "packages": {
+    "torch": {
+      "installed": false,
+      "version": null
+    },
+    "transformers": {
+      "installed": false,
+      "version": null
+    },
+    "peft": {
+      "installed": false,
+      "version": null
+    },
+    "bitsandbytes": {
+      "installed": false,
+      "version": null
+    },
+    "accelerate": {
+      "installed": false,
+      "version": null
+    },
+    "datasets": {
+      "installed": false,
+      "version": null
+    },
+    "trl": {
+      "installed": false,
+      "version": null
+    },
+    "huggingface-hub": {
+      "installed": false,
+      "version": null
+    },
+    "safetensors": {
+      "installed": false,
+      "version": null
+    },
+    "pypdf": {
+      "installed": true,
+      "version": "6.21.4"
+    },
+    "PyMuPDF": {
+      "installed": false,
+      "version": null
+    },
+    "langdetect": {
+      "installed": false,
+      "version": null
+    },
+    "lingua-language-detector": {
+      "installed": false,
+      "version": null
+    },
+    "datasketch": {
+      "installed": false,
+      "version": null
+    },
+    "numpy": {
+      "installed": true,
+      "version": "2.3.5"
+    },
+    "pandas": {
+      "installed": true,
+      "version": "3.0.1"
+    },
+    "scikit-learn": {
+      "installed": false,
+      "version": null
+    },
+    "jupyterlab": {
+      "installed": false,
+      "version": null
+    },
+    "nbconvert": {
+      "installed": false,
+      "version": null
+    },
+    "ipykernel": {
+      "installed": false,
+      "version": null
+    },
+    "psutil": {
+      "installed": false,
+      "version": null
+    }
+  },
+  "checks": {
+    "config_errors": [],
+    "directories_present": true,
+    "missing_directories": [],
+    "seeding": {
+      "seed": 42,
+      "python_random": true,
+      "numpy": true,
+      "torch": null,
+      "seed_everything_report": {
+        "seed": 42,
+        "python_random": true,
+        "numpy": true,
+        "torch": false,
+        "torch_cuda": false,
+        "transformers": false
+      },
+      "all_available_rngs_repeatable": true
+    },
+    "environment_check_complete": true
+  },
+  "runtime_assessment": {
+    "missing_packages": [
+      "torch",
+      "transformers",
+      "peft",
+      "bitsandbytes",
+      "accelerate",
+      "datasets",
+      "trl",
+      "huggingface-hub",
+      "safetensors",
+      "PyMuPDF",
+      "langdetect",
+      "lingua-language-detector",
+      "datasketch",
+      "scikit-learn",
+      "jupyterlab",
+      "nbconvert",
+      "ipykernel",
+      "psutil"
+    ],
+    "critical_model_packages_missing": [
+      "torch",
+      "transformers",
+      "peft",
+      "bitsandbytes",
+      "accelerate",
+      "datasets"
+    ],
+    "dependencies_ready_for_model_phases": false,
+    "local_gpu_vram_gib": 4.0,
+    "planned_profile_vram_gib": 15.0,
+    "local_gpu_meets_planned_profile": false,
+    "estimated_bf16_weight_memory_gib": {
+      "target": 2.875,
+      "draft": 0.92,
+      "target_plus_draft": 3.796,
+      "note": "Weights only; excludes KV cache, activations, logits, and CUDA context."
+    },
+    "model_execution_ready_locally": false,
+    "warnings": [
+      "Runtime packages not installed in this interpreter: torch, transformers, peft, bitsandbytes, accelerate, datasets, trl, huggingface-hub, safetensors, PyMuPDF, langdetect, lingua-language-detector, datasketch, scikit-learn, jupyterlab, nbconvert, ipykernel, psutil",
+      "Detected GPU has 4.00 GiB; the planned T4 profile assumes 15.00 GiB. Run model-dependent phases on the planned T4/A100 runtime rather than on this local GPU.",
+      "The current environment record is for the local scaffold interpreter; rerun scripts/environment_check.py in the selected GPU runtime before Phase 2-3."
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "errors": [],
+  "pair_count": 50,
+  "question_type_counts": {
+    "comparative": 11,
+    "factual": 20,
+    "procedural": 19
+  },
+  "source_counts": {
+    "cdc_sti_2021": 6,
+    "icmr_t1dm_2022": 7,
+    "icmr_t2dm_2018": 6,
+    "nice_ng136_hypertension": 6,
+    "nice_ng250_pneumonia": 7,
+    "nice_ng28_t2dm": 8,
+    "who_aware_2022": 10
+  },
+  "source_by_question_type": {
+    "cdc_sti_2021": {
+      "factual": 3,
+      "procedural": 2,
+      "comparative": 1
+    },
+    "icmr_t1dm_2022": {
+      "factual": 3,
+      "procedural": 3,
+      "comparative": 1
+    },
+    "icmr_t2dm_2018": {
+      "factual": 3,
+      "procedural": 2,
+      "comparative": 1
+    },
+    "nice_ng136_hypertension": {
+      "factual": 2,
+      "procedural": 3,
+      "comparative": 1
+    },
+    "nice_ng250_pneumonia": {
+      "factual": 3,
+      "procedural": 2,
+      "comparative": 2
+    },
+    "nice_ng28_t2dm": {
+      "factual": 3,
+      "procedural": 3,
+      "comparative": 2
+    },
+    "who_aware_2022": {
+      "factual": 3,
+      "procedural": 4,
+      "comparative": 3
+    }
+  },
+  "missing_source_type_cells": [],
+  "template_counts": [
+    {
+      "template_id": "T01_direct_lookup",
+      "count": 5,
+      "share": 0.1
+    },
+    {
+      "template_id": "T02_scenario_application",
+      "count": 2,
+      "share": 0.04
+    },
+    {
+      "template_id": "T03_dose_threshold_value",
+      "count": 9,
+      "share": 0.18
+    },
+    {
+      "template_id": "T04_procedural_steps",
+      "count": 7,
+      "share": 0.14
+    },
+    {
+      "template_id": "T05_if_then_decision",
+      "count": 6,
+      "share": 0.12
+    },
+    {
+      "template_id": "T06_monitoring_followup",
+      "count": 5,
+      "share": 0.1
+    },
+    {
+      "template_id": "T07_patient_safety_counseling",
+      "count": 3,
+      "share": 0.06
+    },
+    {
+      "template_id": "T08_explicit_comparison",
+      "count": 9,
+      "share": 0.18
+    },
+    {
+      "template_id": "T09_relative_merit_tradeoff",
+      "count": 1,
+      "share": 0.02
+    },
+    {
+      "template_id": "T10_special_population_exception",
+      "count": 3,
+      "share": 0.06
+    }
+  ],
+  "flagged_templates_over_20_percent": [],
+  "substantive_word_counts": {
+    "min": 30,
+    "max": 65,
+    "mean": 42.48,
+    "median": 40
+  },
+  "total_response_word_counts": {
+    "min": 45,
+    "max": 80,
+    "mean": 57.48
+  },
+  "substantive_sentence_counts": {
+    "2": 50
+  },
+  "disclaimer_present_in_all": true,
+  "exact_duplicate_instructions": 0,
+  "exact_duplicate_responses": 0,
+  "exact_baseline_prompt_leakage": [],
+  "top_instruction_neighbor_pairs": [
+    {
+      "pair": [
+        "V4-011",
+        "V4-017"
+      ],
+      "instruction_3gram_jaccard": 0.2105,
+      "instruction_sequence_similarity": 0.6687
+    },
+    {
+      "pair": [
+        "V4-033",
+        "V4-041"
+      ],
+      "instruction_3gram_jaccard": 0.0244,
+      "instruction_sequence_similarity": 0.6418
+    },
+    {
+      "pair": [
+        "V4-039",
+        "V4-042"
+      ],
+      "instruction_3gram_jaccard": 0.1818,
+      "instruction_sequence_similarity": 0.64
+    },
+    {
+      "pair": [
+        "V4-001",
+        "V4-010"
+      ],
+      "instruction_3gram_jaccard": 0.087,
+      "instruction_sequence_similarity": 0.6145
+    },
+    {
+      "pair": [
+        "V4-026",
+        "V4-029"
+      ],
+      "instruction_3gram_jaccard": 0.1081,
+      "instruction_sequence_similarity": 0.5915
+    }
+  ],
+  "flagged_near_duplicate_instruction_pairs": [],
+  "highest_shared_word_runs_with_source": [
+    {
+      "id": "V4-002",
+      "words": 7,
+      "phrase": "and slow the spread of antibiotic resistance"
+    },
+    {
+      "id": "V4-011",
+      "words": 7,
+      "phrase": "amoxicillin 500 mg three times a day"
+    },
+    {
+      "id": "V4-013",
+      "words": 7,
+      "phrase": "to oral antibiotics to complete the course"
+    },
+    {
+      "id": "V4-015",
+      "words": 7,
+      "phrase": "for adults with moderate or high severity"
+    },
+    {
+      "id": "V4-022",
+      "words": 7,
+      "phrase": "judgement for people with frailty or multimorbidity"
+    },
+    {
+      "id": "V4-027",
+      "words": 7,
+      "phrase": "reinforce advice about diet healthy living and"
+    },
+    {
+      "id": "V4-030",
+      "words": 7,
+      "phrase": "48 mmol mol 6 5 for adults"
+    },
+    {
+      "id": "V4-035",
+      "words": 7,
+      "phrase": "5 g for a 15 kg child"
+    },
+    {
+      "id": "V4-037",
+      "words": 7,
+      "phrase": "insulin for subcutaneous injection in case of"
+    },
+    {
+      "id": "V4-043",
+      "words": 7,
+      "phrase": "an overnight fast of 8 10 hours"
+    }
+  ],
+  "longest_source_word_run_overall": {
+    "id": "V4-002",
+    "words": 7,
+    "phrase": "and slow the spread of antibiotic resistance"
+  },
+  "rows_above_verbatim_run_threshold": [],
+  "generated_at_utc": "2026-12-17T20:40:46+00:00",
+  "all_quotes_grounded": true,
+  "authoring_method": "manual_authoring_from_cleaned_corpus_only",
+  "authoring_instruction": "Each response must be a concise 1–3 sentence answer in your own words. Do not copy text verbatim.",
+  "split": {
+    "seed": 42,
+    "method": "random without replacement within each source_id stratum; largest-remainder allocation targeting 20% eval; seeded rejection sampling to ensure all three question types appear in eval",
+    "qualifying_draw_number": 1,
+    "train_count": 40,
+    "eval_count": 10,
+    "eval_ids": [
+      "V4-001",
+      "V4-009",
+      "V4-011",
+      "V4-018",
+      "V4-025",
+      "V4-027",
+      "V4-035",
+      "V4-036",
+      "V4-039",
+      "V4-045"
+    ],
+    "by_source": {
+      "cdc_sti_2021": {
+        "total": 6,
+        "train": 5,
+        "eval": 1,
+        "eval_ids": [
+          "V4-045"
+        ]
+      },
+      "icmr_t1dm_2022": {
+        "total": 7,
+        "train": 5,
+        "eval": 2,
+        "eval_ids": [
+          "V4-035",
+          "V4-036"
+        ]
+      },
+      "icmr_t2dm_2018": {
+        "total": 6,
+        "train": 5,
+        "eval": 1,
+        "eval_ids": [
+          "V4-039"
+        ]
+      },
+      "nice_ng136_hypertension": {
+        "total": 6,
+        "train": 5,
+        "eval": 1,
+        "eval_ids": [
+          "V4-018"
+        ]
+      },
+      "nice_ng250_pneumonia": {
+        "total": 7,
+        "train": 6,
+        "eval": 1,
+        "eval_ids": [
+          "V4-011"
+        ]
+      },
+      "nice_ng28_t2dm": {
+        "total": 8,
+        "train": 6,
+        "eval": 2,
+        "eval_ids": [
+          "V4-025",
+          "V4-027"
+        ]
+      },
+      "who_aware_2022": {
+        "total": 10,
+        "train": 8,
+        "eval": 2,
+        "eval_ids": [
+          "V4-001",
+          "V4-009"
+        ]
+      }
+    }
+  }
+}

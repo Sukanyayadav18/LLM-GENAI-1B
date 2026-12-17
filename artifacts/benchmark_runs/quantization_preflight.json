@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "checked_at_utc": "2026-12-17T21:09:46+00:00",
+  "execution_status": "blocked_before_model_load",
+  "blockers": [
+    "Required Python module 'torch' is not installed in this interpreter.",
+    "Required Python module 'transformers' is not installed in this interpreter.",
+    "Required Python module 'accelerate' is not installed in this interpreter.",
+    "Required Python module 'bitsandbytes' is not installed in this interpreter.",
+    "No best decoding strategy selected. Review realized C1 benchmark results, then pass --strategy <name>; no default is assumed.",
+    "Part C1 measured decoding outputs are missing. Run scripts/benchmark_decoding.py first so the production decoding strategy comes from actual measurements.",
+    "Detected GPU has less than the conservative 8 GiB planning floor for the full bfloat16 / NF4 / NF4+speculative comparison; use the planned T4/A100 runtime."
+  ],
+  "runtime": {
+    "python_version": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_executable": "C:\\Users\\Asus\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "modules_available": {
+      "torch": false,
+      "transformers": false,
+      "accelerate": false,
+      "bitsandbytes": false
+    },
+    "package_versions": {
+      "torch": null,
+      "transformers": null,
+      "accelerate": null,
+      "bitsandbytes": null
+    },
+    "torch_runtime": null,
+    "nvidia_smi_gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1650",
+        "memory_total_mib": 4096.0,
+        "memory_free_mib": 3935.0,
+        "memory_total_gib": 4.0,
+        "memory_free_gib": 3.84,
+        "driver_version": "610.91",
+        "compute_capability": "7.5"
+      }
+    ]
+  },
+  "production_prompt_registry": {
+    "path": "prompts/production_prompts.json",
+    "sha256": "4f63a0370288b706a42c3655204f8c29f7a9782b6abb88fcd06f030bd6fa4905",
+    "registry_id": "production_cost_10",
+    "locked": true,
+    "prompt_count": 10,
+    "ids": [
+      "V4-001",
+      "V4-009",
+      "V4-011",
+      "V4-018",
+      "V4-025",
+      "V4-027",
+      "V4-035",
+      "V4-036",
+      "V4-039",
+      "V4-045"
+    ],
+    "source_note": "all 10 held-out evaluation rows; source-grounded manually authored questions not used for training",
+    "reason": "C3 explicitly requires 'the same 10 domain prompts', while C1/C2 use the three B3 prompts. All C3 configurations use these fixed ten held-out instructions."
+  },
+  "decoding_strategy_selection": {
+    "strategy": null,
+    "c1_outputs_path": "artifacts/benchmark_runs/decoding_outputs.json",
+    "c1_outputs_sha256": null,
+    "selection_source": "explicit --strategy argument after reviewing measured C1 results"
+  },
+  "planned_configurations": {
+    "required": [
+      "bf16_base_target_only",
+      "nf4_base_target_only",
+      "nf4_base_plus_speculative"
+    ],
+    "optional_adapter_extension_included": false,
+    "optional": []
+  },
+  "planned_measurement": {
+    "prompt_count": 10,
+    "max_new_tokens": 150,
+    "seed": 42,
+    "selected_decoding_config": null,
+    "num_assistant_tokens": 5,
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_compute_dtype": "bfloat16",
+      "torch_dtype": "bfloat16"
+    },
+    "baseline_measured_fresh_on_same_10_prompts": true,
+    "timing_scope": "Only model.generate() after CUDA synchronisation; loading, tokenization and warm-ups excluded.",
+    "cost_formula": "cost_per_1M_tokens = (1_000_000 / throughput_tok_per_s) / 3600 * hourly_rate",
+    "primary_profile": {
+      "name": "t4_16gb",
+      "gpu_label": "NVIDIA T4",
+      "vram_gib": 15.0,
+      "hourly_rate_inr": 3.5,
+      "alternative_gpu_label": "NVIDIA A100",
+      "alternative_hourly_rate_inr": 12.0
+    },
+    "note": "Every configuration uses the same 10 locked prompts and selected decoding strategy. A fresh matched bfloat16 baseline is measured for fair cost comparison; it is not the three-prompt Part A baseline artifact."
+  },
+  "existing_outputs": [],
+  "overwrite_requested": false
+}

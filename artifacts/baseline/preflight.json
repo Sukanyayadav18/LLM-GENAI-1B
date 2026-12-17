@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "checked_at_utc": "2026-12-17T20:18:55+00:00",
+  "execution_status": "blocked_before_model_load",
+  "blockers": [
+    "Required Python module 'torch' is not installed in this interpreter.",
+    "Required Python module 'transformers' is not installed in this interpreter.",
+    "Required Python module 'accelerate' is not installed in this interpreter.",
+    "Required Python module 'safetensors' is not installed in this interpreter.",
+    "Detected GPU has less than the conservative 6 GiB estimate for a bfloat16 1.5B target plus KV cache/logits; use the planned T4/A100 runtime."
+  ],
+  "runtime": {
+    "python_version": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_executable": "C:\\Users\\Asus\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "modules_available": {
+      "torch": false,
+      "transformers": false,
+      "accelerate": false,
+      "safetensors": false
+    },
+    "torch_runtime": null,
+    "nvidia_smi_gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1650",
+        "memory_total_mib": 4096.0,
+        "memory_free_mib": 3935.0,
+        "memory_total_gib": 4.0,
+        "memory_free_gib": 3.84,
+        "driver_version": "610.91",
+        "compute_capability": "7.5"
+      }
+    ]
+  },
+  "prompt_registry": {
+    "path": "prompts/baseline_prompts.json",
+    "sha256": "cbd8031073790f5e9834d224f596c2777ea401c80593515614e534171a530e27",
+    "registry_id": "baseline",
+    "version": 1,
+    "locked": true,
+    "prompt_count": 3,
+    "system_prompt": null,
+    "prompts": [
+      {
+        "id": "B01",
+        "question_type": "factual",
+        "source_ids": [
+          "nice_ng250_pneumonia"
+        ],
+        "evidence_pages": [
+          27
+        ],
+        "prompt_word_count": 35,
+        "reference_answer_word_count": 40
+      },
+      {
+        "id": "B02",
+        "question_type": "procedural",
+        "source_ids": [
+          "icmr_t1dm_2022"
+        ],
+        "evidence_pages": [
+          136,
+          137
+        ],
+        "prompt_word_count": 28,
+        "reference_answer_word_count": 67
+      },
+      {
+        "id": "B03",
+        "question_type": "comparative",
+        "source_ids": [
+          "nice_ng136_hypertension"
+        ],
+        "evidence_pages": [
+          8,
+          9
+        ],
+        "prompt_word_count": 27,
+        "reference_answer_word_count": 66
+      }
+    ]
+  },
+  "target_model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "requested_dtype": "bfloat16"
+  }
+}

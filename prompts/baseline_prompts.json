@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "baseline",
+  "version": 1,
+  "locked": true,
+  "system_prompt": null,
+  "purpose": "Three fixed domain prompts for the Part A bfloat16 baseline, reused unchanged for the Part B3 adapter comparison and the Part C1 decoding comparison.",
+  "usage_note": "Do not edit, paraphrase, or reorder these prompts after the first baseline run. Exclude these exact prompts and close paraphrases from SFT training rows; they are evaluation prompts.",
+  "prompts": [
+    {
+      "id": "B01",
+      "question_type": "factual",
+      "topic": "First-line oral antibiotic and duration for non-severe hospital-acquired pneumonia in adults",
+      "prompt": "According to NICE guideline NG250, for an adult with hospital-acquired pneumonia who has non-severe symptoms or signs and is not at higher risk of resistance, what first-line oral antibiotic regimen and course duration are recommended?",
+      "source_ids": [
+        "nice_ng250_pneumonia"
+      ],
+      "evidence_pages": [
+        27
+      ],
+      "expected_key_points": [
+        "First-line oral co-amoxiclav (co-amoxiclav is the combination of amoxicillin and clavulanic acid).",
+        "Dose 500/125 mg three times a day.",
+        "Total course 5 days, then review."
+      ],
+      "reference_answer": "NICE NG250 recommends oral co-amoxiclav 500/125 mg three times daily for 5 days as the first-line regimen for an adult with hospital-acquired pneumonia who has non-severe symptoms or signs and is not at higher risk of resistance, then review.",
+      "evidence_quotes": [
+        "Non-severe symptoms or signs and not at higher risk of resistance: first-line oral antibiotic",
+        "Co-amoxiclav: 500/125 mg three times a day for 5 days then review"
+      ]
+    },
+    {
+      "id": "B02",
+      "question_type": "procedural",
+      "topic": "Home sick-day management in type 1 diabetes",
+      "prompt": "According to the ICMR 2022 guideline for type 1 diabetes, what should families do at home during a sick day regarding blood-glucose and ketone monitoring, insulin, and hydration?",
+      "source_ids": [
+        "icmr_t1dm_2022"
+      ],
+      "evidence_pages": [
+        136,
+        137
+      ],
+      "expected_key_points": [
+        "Check blood glucose frequently, at least every 4 hours and more often if needed.",
+        "Check ketones when blood glucose is persistently above 250 mg/dL or there is vomiting, abdominal pain, or rapid breathing.",
+        "Adjust insulin according to glucose and ketone levels and give correction doses for high glucose or ketosis.",
+        "Never stop insulin completely; maintain carbohydrate/sweet-liquid intake or use mini-dose glucagon for low glucose as advised.",
+        "Ensure adequate hydration and treat the underlying illness."
+      ],
+      "reference_answer": "Families should check blood glucose at least every 4 hours and check ketones when glucose is persistently above 250 mg/dL or the child is vomiting or has abdominal pain or rapid breathing. They should adjust and give correction insulin according to glucose and ketone levels, never stop insulin completely, and ensure adequate fluids, carbohydrate or sweet liquids for low glucose, and treatment of the underlying illness.",
+      "evidence_quotes": [
+        "Check BG frequently (at least 4 hourly, more frequently if needed)",
+        "Check ketones if BG are persistently high (>250 mg/dL) or child is having vomiting/ abdominal pain or rapid breathing.",
+        "Never miss insulin totally",
+        "Ensure adequate hydration"
+      ]
+    },
+    {
+      "id": "B03",
+      "question_type": "comparative",
+      "topic": "Clinic versus ambulatory and home blood-pressure thresholds for diagnosing hypertension",
+      "prompt": "According to NICE guideline NG136, how do the blood-pressure thresholds and methods for confirming hypertension differ between clinic measurements and out-of-office measurements (ABPM or HBPM) in adults?",
+      "source_ids": [
+        "nice_ng136_hypertension"
+      ],
+      "evidence_pages": [
+        8,
+        9
+      ],
+      "expected_key_points": [
+        "The clinic threshold is 140/90 mmHg or higher.",
+        "For clinic blood pressure between 140/90 and 180/120 mmHg, offer ambulatory blood pressure monitoring (ABPM) to confirm the diagnosis.",
+        "Offer home blood pressure monitoring (HBPM) if ABPM is unsuitable or not tolerated.",
+        "Hypertension is confirmed when clinic blood pressure is at least 140/90 mmHg and the ABPM daytime average or HBPM average is at least 135/85 mmHg."
+      ],
+      "reference_answer": "NICE NG136 uses a clinic threshold of 140/90 mmHg or higher, then offers ABPM to confirm the diagnosis when clinic pressure is between 140/90 and 180/120 mmHg, or HBPM if ABPM is unsuitable or not tolerated. Hypertension is confirmed when clinic pressure is at least 140/90 mmHg together with an ABPM daytime average or HBPM average of at least 135/85 mmHg.",
+      "evidence_quotes": [
+        "If clinic blood pressure is between 140/90 mmHg and 180/120 mmHg, offer ambulatory blood pressure monitoring (ABPM) to confirm the diagnosis of hypertension.",
+        "Confirm diagnosis of hypertension in people with a:",
+        "clinic blood pressure of 140/90 mmHg or higher and",
+        "ABPM daytime average or HBPM average of 135/85 mmHg or higher. [2019]"
+      ]
+    }
+  ]
+}

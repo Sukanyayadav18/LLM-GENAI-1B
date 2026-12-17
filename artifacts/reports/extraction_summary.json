@@ -1,0 +1,145 @@
+{
+  "generated_at_utc": "2026-12-17T19:58:58+00:00",
+  "extractor": "pypdf PdfReader.extract_text()",
+  "pypdf_version": "6.21.4",
+  "stage": "extraction_with_conservative_glyph_repair_before_corpus_filters",
+  "marker_format": "[[PAGE NNNN]] on its own line; NNNN is original 1-based PDF page number",
+  "source_manifest": "artifacts/manifests/source_manifest.json",
+  "totals": {
+    "pdfs": 7,
+    "raw_txt_files": 7,
+    "pdf_pages": 1391,
+    "raw_txt_pages": 1391,
+    "blank_or_whitespace_only_pages": 13,
+    "extracted_chars": 3566290,
+    "extracted_word_tokens": 535141,
+    "extraction_errors": 0,
+    "ligature_fi_repairs": 337,
+    "ligature_fl_repairs": 209,
+    "private_use_glyphs_removed": 701
+  },
+  "normalization_note": "After pypdf extraction, applied NFKC, mapped /g246->fi and /g248->fl (plus spaced forms), removed private-use glyph markers, and collapsed horizontal whitespace. No spelling or clinical rewriting is performed.",
+  "documents": [
+    {
+      "id": "who_aware_2022",
+      "organization_code": "WHO",
+      "pdf_filename": "who_aware_antibiotic_book_2022.pdf",
+      "raw_txt_filename": "who_aware_2022.txt",
+      "pdf_pages": 697,
+      "raw_txt_pages": 697,
+      "blank_or_whitespace_only_pages": 6,
+      "extracted_chars": 1432030,
+      "extracted_word_tokens": 210240,
+      "extraction_errors": 0,
+      "repairs": {
+        "ligature_fi": 337,
+        "ligature_fl": 209,
+        "private_use_glyphs_removed": 669
+      }
+    },
+    {
+      "id": "nice_ng250_pneumonia",
+      "organization_code": "NICE",
+      "pdf_filename": "nice_ng250_pneumonia.pdf",
+      "raw_txt_filename": "nice_ng250_pneumonia.txt",
+      "pdf_pages": 61,
+      "raw_txt_pages": 61,
+      "blank_or_whitespace_only_pages": 0,
+      "extracted_chars": 98701,
+      "extracted_word_tokens": 14729,
+      "extraction_errors": 0,
+      "repairs": {
+        "ligature_fi": 0,
+        "ligature_fl": 0,
+        "private_use_glyphs_removed": 0
+      }
+    },
+    {
+      "id": "nice_ng136_hypertension",
+      "organization_code": "NICE",
+      "pdf_filename": "nice_ng136_hypertension.pdf",
+      "raw_txt_filename": "nice_ng136_hypertension.txt",
+      "pdf_pages": 55,
+      "raw_txt_pages": 55,
+      "blank_or_whitespace_only_pages": 0,
+      "extracted_chars": 96018,
+      "extracted_word_tokens": 14291,
+      "extraction_errors": 0,
+      "repairs": {
+        "ligature_fi": 0,
+        "ligature_fl": 0,
+        "private_use_glyphs_removed": 0
+      }
+    },
+    {
+      "id": "nice_ng28_t2dm",
+      "organization_code": "NICE",
+      "pdf_filename": "nice_ng28_type2_diabetes.pdf",
+      "raw_txt_filename": "nice_ng28_t2dm.txt",
+      "pdf_pages": 131,
+      "raw_txt_pages": 131,
+      "blank_or_whitespace_only_pages": 0,
+      "extracted_chars": 210988,
+      "extracted_word_tokens": 30666,
+      "extraction_errors": 0,
+      "repairs": {
+        "ligature_fi": 0,
+        "ligature_fl": 0,
+        "private_use_glyphs_removed": 0
+      }
+    },
+    {
+      "id": "icmr_t1dm_2022",
+      "organization_code": "ICMR",
+      "pdf_filename": "icmr_type1_diabetes_guidelines_2022.pdf",
+      "raw_txt_filename": "icmr_t1dm_2022.txt",
+      "pdf_pages": 173,
+      "raw_txt_pages": 173,
+      "blank_or_whitespace_only_pages": 4,
+      "extracted_chars": 520694,
+      "extracted_word_tokens": 79701,
+      "extraction_errors": 0,
+      "repairs": {
+        "ligature_fi": 0,
+        "ligature_fl": 0,
+        "private_use_glyphs_removed": 32
+      }
+    },
+    {
+      "id": "icmr_t2dm_2018",
+      "organization_code": "ICMR",
+      "pdf_filename": "icmr_type2_diabetes_guidelines_2018.pdf",
+      "raw_txt_filename": "icmr_t2dm_2018.txt",
+      "pdf_pages": 82,
+      "raw_txt_pages": 82,
+      "blank_or_whitespace_only_pages": 1,
+      "extracted_chars": 98607,
+      "extracted_word_tokens": 15550,
+      "extraction_errors": 0,
+      "repairs": {
+        "ligature_fi": 0,
+        "ligature_fl": 0,
+        "private_use_glyphs_removed": 0
+      }
+    },
+    {
+      "id": "cdc_sti_2021",
+      "organization_code": "CDC",
+      "pdf_filename": "cdc_sti_treatment_guidelines_2021.pdf",
+      "raw_txt_filename": "cdc_sti_2021.txt",
+      "pdf_pages": 192,
+      "raw_txt_pages": 192,
+      "blank_or_whitespace_only_pages": 2,
+      "extracted_chars": 1109252,
+      "extracted_word_tokens": 169964,
+      "extraction_errors": 0,
+      "repairs": {
+        "ligature_fi": 0,
+        "ligature_fl": 0,
+        "private_use_glyphs_removed": 0
+      }
+    }
+  ],
+  "started_at_utc": "2026-12-17T19:57:42+00:00",
+  "elapsed_seconds": 75.91
+}

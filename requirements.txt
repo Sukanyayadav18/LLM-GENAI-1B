@@ -1,0 +1,31 @@
+# Assignment 1B runtime dependencies. Phase 0 only records the environment;
+# these packages are installed in the chosen T4/A100 runtime before Phase 2-3.
+# Version lower bounds were selected for Python 3.11+. Pin exact resolved
+# versions in the runtime's environment record before running benchmarks.
+
+# Model loading, QLoRA, and chat templates
+torch>=2.4
+transformers>=4.46
+peft>=0.13
+bitsandbytes>=0.44
+accelerate>=1.0
+datasets>=3.0
+trl>=0.12
+huggingface-hub>=0.26
+safetensors>=0.4
+
+# Corpus extraction and cleaning
+pypdf>=6.0
+PyMuPDF>=1.24
+langdetect>=1.0.9
+datasketch>=1.6
+
+# Data audit and experiment reporting
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+
+# Notebook execution and HTML export
+jupyterlab>=4.2
+nbconvert>=7.16
+ipykernel>=6.29

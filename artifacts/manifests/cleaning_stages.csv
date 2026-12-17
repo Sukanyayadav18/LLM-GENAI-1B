@@ -1,0 +1,5 @@
+stage,pdfs,txt_files,pages,word_tokens,chars,pages_removed_this_step,word_tokens_removed_this_step
+after_extraction_before_cleaning,7,7,1391,535141,3566290,0,0
+after_length_filter,7,7,1360,534945,3564935,31,196
+after_deduplication,7,7,1358,534266,3560390,2,679
+after_language_filter_final,7,7,1358,534266,3560390,0,0

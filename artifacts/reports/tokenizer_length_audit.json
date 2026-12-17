@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-17T20:40:16+00:00",
+  "tokenizer": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json"
+  },
+  "measurement": "tokenizers.Tokenizer.encode(plain text).ids; no special tokens or chat-template control tokens added",
+  "counts": 50,
+  "instruction_tokens": {
+    "min": 16,
+    "max": 57,
+    "mean": 33.94,
+    "median": 32.5
+  },
+  "response_tokens_including_disclaimer": {
+    "min": 57,
+    "max": 122,
+    "mean": 77.58,
+    "median": 74.0
+  },
+  "combined_tokens_without_chat_template": {
+    "min": 81,
+    "max": 162,
+    "mean": 111.52,
+    "median": 108.5
+  },
+  "per_example": [
+    {
+      "id": "V4-001",
+      "split": "eval",
+      "instruction_tokens": 37,
+      "response_tokens_including_disclaimer": 64,
+      "combined_tokens_without_chat_template": 101
+    },
+    {
+      "id": "V4-002",
+      "split": "train",
+      "instruction_tokens": 29,
+      "response_tokens_including_disclaimer": 68,
+      "combined_tokens_without_chat_template": 97
+    },
+    {
+      "id": "V4-003",
+      "split": "train",
+      "instruction_tokens": 16,
+      "response_tokens_including_disclaimer": 68,
+      "combined_tokens_without_chat_template": 84
+    },
+    {
+      "id": "V4-004",
+      "split": "train",
+      "instruction_tokens": 32,
+      "response_tokens_including_disclaimer": 75,
+      "combined_tokens_without_chat_template": 107
+    },
+    {
+      "id": "V4-005",
+      "split": "train",
+      "instruction_tokens": 28,
+      "response_tokens_including_disclaimer": 60,
+      "combined_tokens_without_chat_template": 88
+    },
+    {
+      "id": "V4-006",
+      "split": "train",
+      "instruction_tokens": 29,
+      "response_tokens_including_disclaimer": 61,
+      "combined_tokens_without_chat_template": 90
+    },
+    {
+      "id": "V4-007",
+      "split": "train",
+      "instruction_tokens": 26,
+      "response_tokens_including_disclaimer": 57,
+      "combined_tokens_without_chat_template": 83
+    },
+    {
+      "id": "V4-008",
+      "split": "train",
+      "instruction_tokens": 27,
+      "response_tokens_including_disclaimer": 70,
+      "combined_tokens_without_chat_template": 97
+    },
+    {
+      "id": "V4-009",
+      "split": "eval",
+      "instruction_tokens": 35,
+      "response_tokens_including_disclaimer": 94,
+      "combined_tokens_without_chat_template": 129
+    },
+    {
+      "id": "V4-010",
+      "split": "train",
+      "instruction_tokens": 30,
+      "response_tokens_including_disclaimer": 76,
+      "combined_tokens_without_chat_template": 106
+    },
+    {
+      "id": "V4-011",
+      "split": "eval",
+      "instruction_tokens": 30,
+      "response_tokens_including_disclaimer": 64,
+      "combined_tokens_without_chat_template": 94
+    },
+    {
+      "id": "V4-012",
+      "split": "train",
+      "instruction_tokens": 47,
+      "response_tokens_including_disclaimer": 90,
+      "combined_tokens_without_chat_template": 137
+    },
+    {
+      "id": "V4-013",
+      "split": "train",
+      "instruction_tokens": 31,
+      "response_tokens_including_disclaimer": 67,
+      "combined_tokens_without_chat_template": 98
+    },
+    {
+      "id": "V4-014",
+      "split": "train",
+      "instruction_tokens": 27,
+      "response_tokens_including_disclaimer": 58,
+      "combined_tokens_without_chat_template": 85
+    },
+    {
+      "id": "V4-015",
+      "split": "train",
+      "instruction_tokens": 37,
+      "response_tokens_including_disclaimer": 83,
+      "combined_tokens_without_chat_template": 120
+    },
+    {
+      "id": "V4-016",
+      "split": "train",
+      "instruction_tokens": 40,
+      "response_tokens_including_disclaimer": 122,
+      "combined_tokens_without_chat_template": 162
+    },
+    {
+      "id": "V4-017",
+      "split": "train",
+      "instruction_tokens": 40,
+      "response_tokens_including_disclaimer": 93,
+      "combined_tokens_without_chat_template": 133
+    },
+    {
+      "id": "V4-018",
+      "split": "eval",
+      "instruction_tokens": 46,
+      "response_tokens_including_disclaimer": 65,
+      "combined_tokens_without_chat_template": 111
+    },
+    {
+      "id": "V4-019",
+      "split": "train",
+      "instruction_tokens": 27,
+      "response_tokens_including_disclaimer": 79,
+      "combined_tokens_without_chat_template": 106
+    },
+    {
+      "id": "V4-020",
+      "split": "train",
+      "instruction_tokens": 42,
+      "response_tokens_including_disclaimer": 70,
+      "combined_tokens_without_chat_template": 112
+    },
+    {
+      "id": "V4-021",
+      "split": "train",
+      "instruction_tokens": 21,
+      "response_tokens_including_disclaimer": 65,
+      "combined_tokens_without_chat_template": 86
+    },
+    {
+      "id": "V4-022",
+      "split": "train",
+      "instruction_tokens": 26,
+      "response_tokens_including_disclaimer": 73,
+      "combined_tokens_without_chat_template": 99
+    },
+    {
+      "id": "V4-023",
+      "split": "train",
+      "instruction_tokens": 57,
+      "response_tokens_including_disclaimer": 71,
+      "combined_tokens_without_chat_template": 128
+    },
+    {
+      "id": "V4-024",
+      "split": "train",
+      "instruction_tokens": 40,
+      "response_tokens_including_disclaimer": 68,
+      "combined_tokens_without_chat_template": 108
+    },
+    {
+      "id": "V4-025",
+      "split": "eval",
+      "instruction_tokens": 47,
+      "response_tokens_including_disclaimer": 71,
+      "combined_tokens_without_chat_template": 118
+    },
+    {
+      "id": "V4-026",
+      "split": "train",
+      "instruction_tokens": 30,
+      "response_tokens_including_disclaimer": 82,
+      "combined_tokens_without_chat_template": 112
+    },
+    {
+      "id": "V4-027",
+      "split": "eval",
+      "instruction_tokens": 41,
+      "response_tokens_including_disclaimer": 83,
+      "combined_tokens_without_chat_template": 124
+    },
+    {
+      "id": "V4-028",
+      "split": "train",
+      "instruction_tokens": 25,
+      "response_tokens_including_disclaimer": 84,
+      "combined_tokens_without_chat_template": 109
+    },
+    {
+      "id": "V4-029",
+      "split": "train",
+      "instruction_tokens": 32,
+      "response_tokens_including_disclaimer": 72,
+      "combined_tokens_without_chat_template": 104
+    },
+    {
+      "id": "V4-030",
+      "split": "train",
+      "instruction_tokens": 42,
+      "response_tokens_including_disclaimer": 90,
+      "combined_tokens_without_chat_template": 132
+    },
+    {
+      "id": "V4-031",
+      "split": "train",
+      "instruction_tokens": 39,
+      "response_tokens_including_disclaimer": 77,
+      "combined_tokens_without_chat_template": 116
+    },
+    {
+      "id": "V4-032",
+      "split": "train",
+      "instruction_tokens": 34,
+      "response_tokens_including_disclaimer": 74,
+      "combined_tokens_without_chat_template": 108
+    },
+    {
+      "id": "V4-033",
+      "split": "train",
+      "instruction_tokens": 34,
+      "response_tokens_including_disclaimer": 74,
+      "combined_tokens_without_chat_template": 108
+    },
+    {
+      "id": "V4-034",
+      "split": "train",
+      "instruction_tokens": 35,
+      "response_tokens_including_disclaimer": 72,
+      "combined_tokens_without_chat_template": 107
+    },
+    {
+      "id": "V4-035",
+      "split": "eval",
+      "instruction_tokens": 43,
+      "response_tokens_including_disclaimer": 92,
+      "combined_tokens_without_chat_template": 135
+    },
+    {
+      "id": "V4-036",
+      "split": "eval",
+      "instruction_tokens": 26,
+      "response_tokens_including_disclaimer": 83,
+      "combined_tokens_without_chat_template": 109
+    },
+    {
+      "id": "V4-037",
+      "split": "train",
+      "instruction_tokens": 42,
+      "response_tokens_including_disclaimer": 63,
+      "combined_tokens_without_chat_template": 105
+    },
+    {
+      "id": "V4-038",
+      "split": "train",
+      "instruction_tokens": 48,
+      "response_tokens_including_disclaimer": 101,
+      "combined_tokens_without_chat_template": 149
+    },
+    {
+      "id": "V4-039",
+      "split": "eval",
+      "instruction_tokens": 36,
+      "response_tokens_including_disclaimer": 111,
+      "combined_tokens_without_chat_template": 147
+    },
+    {
+      "id": "V4-040",
+      "split": "train",
+      "instruction_tokens": 31,
+      "response_tokens_including_disclaimer": 65,
+      "combined_tokens_without_chat_template": 96
+    },
+    {
+      "id": "V4-041",
+      "split": "train",
+      "instruction_tokens": 38,
+      "response_tokens_including_disclaimer": 75,
+      "combined_tokens_without_chat_template": 113
+    },
+    {
+      "id": "V4-042",
+      "split": "train",
+      "instruction_tokens": 33,
+      "response_tokens_including_disclaimer": 87,
+      "combined_tokens_without_chat_template": 120
+    },
+    {
+      "id": "V4-043",
+      "split": "train",
+      "instruction_tokens": 30,
+      "response_tokens_including_disclaimer": 87,
+      "combined_tokens_without_chat_template": 117
+    },
+    {
+      "id": "V4-044",
+      "split": "train",
+      "instruction_tokens": 45,
+      "response_tokens_including_disclaimer": 115,
+      "combined_tokens_without_chat_template": 160
+    },
+    {
+      "id": "V4-045",
+      "split": "eval",
+      "instruction_tokens": 32,
+      "response_tokens_including_disclaimer": 67,
+      "combined_tokens_without_chat_template": 99
+    },
+    {
+      "id": "V4-046",
+      "split": "train",
+      "instruction_tokens": 46,
+      "response_tokens_including_disclaimer": 87,
+      "combined_tokens_without_chat_template": 133
+    },
+    {
+      "id": "V4-047",
+      "split": "train",
+      "instruction_tokens": 18,
+      "response_tokens_including_disclaimer": 63,
+      "combined_tokens_without_chat_template": 81
+    },
+    {
+      "id": "V4-048",
+      "split": "train",
+      "instruction_tokens": 20,
+      "response_tokens_including_disclaimer": 70,
+      "combined_tokens_without_chat_template": 90
+    },
+    {
+      "id": "V4-049",
+      "split": "train",
+      "instruction_tokens": 20,
+      "response_tokens_including_disclaimer": 92,
+      "combined_tokens_without_chat_template": 112
+    },
+    {
+      "id": "V4-050",
+      "split": "train",
+      "instruction_tokens": 30,
+      "response_tokens_including_disclaimer": 81,
+      "combined_tokens_without_chat_template": 111
+    }
+  ]
+}

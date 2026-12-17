@@ -1,0 +1,2012 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-17T20:10:52+00:00",
+  "project": {
+    "name": "Assignment1B-V4-ClinicalProtocolLookup",
+    "variant": "V4",
+    "domain": "Clinical Protocol Lookup"
+  },
+  "method": {
+    "extractor": "pypdf PdfReader.extract_text() produced by scripts/extract_pdf_text.py",
+    "page_markers": "[[PAGE NNNN]]; NNNN is the original 1-based PDF page number",
+    "pre_filter_normalization": "NFKC; pypdf glyph names /g246->fi and /g248->fl (including spaced forms); private-use glyph removal; horizontal whitespace collapse. No medical rewriting.",
+    "length_filter": {
+      "minimum_document_word_tokens": 2000,
+      "minimum_page_word_tokens": 30,
+      "word_token_definition": "Regex [A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*",
+      "justification": "A document under 2,000 word tokens is too brief to serve as a standalone clinical protocol source for 50 task-diverse pairs. A page under 30 tokens was verified on all such pages to be blank, front matter, a running header, or a heading/label only; keeping them adds no clinical content."
+    },
+    "deduplication": {
+      "algorithm": "Exact normalized hashes plus bottom-k MinHash candidates over word 5-word shingles, confirmed by exact full-shingle Jaccard",
+      "normalization": "Unicode NFKC already applied; lowercase alphanumeric tokens [a-z0-9]+; word 5-grams",
+      "shingle_size_words": 5,
+      "hash": "BLAKE2b 64-bit shingle hash, masked to non-negative signed-64 range",
+      "page_minhash_k": 64,
+      "document_minhash_k": 256,
+      "candidate_screen_floor": 0.45,
+      "near_duplicate_jaccard_threshold": 0.95,
+      "decision_rule": "Retain the earliest canonical page in source/page order; remove later pages in an exact or near-duplicate cluster.",
+      "document_level_note": "Document-level hashes and near-duplicate sketches were also checked; no duplicate documents were found."
+    },
+    "language_filter": {
+      "library": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "expected_language": "en",
+      "windows_per_document": 5,
+      "window_chars": 6000,
+      "minimum_english_windows": 3,
+      "minimum_mean_probability": 0.8,
+      "decision_rule": "Retain an entire document only if at least 3 of 5 spread windows have English as the top detected language and mean top-language probability is at least 0.80."
+    }
+  },
+  "stages": [
+    {
+      "stage": "after_extraction_before_cleaning",
+      "pdfs": 7,
+      "txt_files": 7,
+      "pages": 1391,
+      "word_tokens": 535141,
+      "chars": 3566290,
+      "pages_removed_this_step": 0,
+      "word_tokens_removed_this_step": 0
+    },
+    {
+      "stage": "after_length_filter",
+      "pdfs": 7,
+      "txt_files": 7,
+      "pages": 1360,
+      "word_tokens": 534945,
+      "chars": 3564935,
+      "pages_removed_this_step": 31,
+      "word_tokens_removed_this_step": 196
+    },
+    {
+      "stage": "after_deduplication",
+      "pdfs": 7,
+      "txt_files": 7,
+      "pages": 1358,
+      "word_tokens": 534266,
+      "chars": 3560390,
+      "pages_removed_this_step": 2,
+      "word_tokens_removed_this_step": 679
+    },
+    {
+      "stage": "after_language_filter_final",
+      "pdfs": 7,
+      "txt_files": 7,
+      "pages": 1358,
+      "word_tokens": 534266,
+      "chars": 3560390,
+      "pages_removed_this_step": 0,
+      "word_tokens_removed_this_step": 0
+    }
+  ],
+  "totals": {
+    "before": {
+      "pdfs": 7,
+      "txt_files": 7,
+      "pages": 1391,
+      "word_tokens": 535141,
+      "chars": 3566290
+    },
+    "final": {
+      "pdfs": 7,
+      "txt_files": 7,
+      "pages": 1358,
+      "word_tokens": 534266,
+      "chars": 3560390
+    }
+  },
+  "largest_reduction_step": {
+    "stage": "after_length_filter",
+    "pages_removed": 31,
+    "word_tokens_removed": 196
+  },
+  "length_filter_removed": [
+    {
+      "page_ref": "who_aware_2022:p0001",
+      "source_id": "who_aware_2022",
+      "page": 1,
+      "word_tokens": 11,
+      "reason": "page_below_min_word_tokens",
+      "preview": "The WHO The WHO AAWaWaReRe ((AccessAccess, , WatchWatch, , ReserveReserve) ) antibiotic bookantibiotic book"
+    },
+    {
+      "page_ref": "who_aware_2022:p0002",
+      "source_id": "who_aware_2022",
+      "page": 2,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "who_aware_2022:p0003",
+      "source_id": "who_aware_2022",
+      "page": 3,
+      "word_tokens": 8,
+      "reason": "page_below_min_word_tokens",
+      "preview": "The WHO AWaRe (Access, Watch, Reserve) antibiotic book"
+    },
+    {
+      "page_ref": "who_aware_2022:p0016",
+      "source_id": "who_aware_2022",
+      "page": 16,
+      "word_tokens": 8,
+      "reason": "page_below_min_word_tokens",
+      "preview": "xivThe WHO AWaRe (Access, Watch, Reserve) antibiotic book"
+    },
+    {
+      "page_ref": "who_aware_2022:p0042",
+      "source_id": "who_aware_2022",
+      "page": 42,
+      "word_tokens": 8,
+      "reason": "page_below_min_word_tokens",
+      "preview": "26The WHO AWaRe (Access, Watch, Reserve) antibiotic book"
+    },
+    {
+      "page_ref": "who_aware_2022:p0043",
+      "source_id": "who_aware_2022",
+      "page": 43,
+      "word_tokens": 6,
+      "reason": "page_below_min_word_tokens",
+      "preview": "PRIMARY HEALTH CARE © WHO / Yoshi Shimizu"
+    },
+    {
+      "page_ref": "who_aware_2022:p0044",
+      "source_id": "who_aware_2022",
+      "page": 44,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "who_aware_2022:p0308",
+      "source_id": "who_aware_2022",
+      "page": 308,
+      "word_tokens": 8,
+      "reason": "page_below_min_word_tokens",
+      "preview": "292The WHO AWaRe (Access, Watch, Reserve) antibiotic book"
+    },
+    {
+      "page_ref": "who_aware_2022:p0309",
+      "source_id": "who_aware_2022",
+      "page": 309,
+      "word_tokens": 5,
+      "reason": "page_below_min_word_tokens",
+      "preview": "HOSPITAL FACILITY © WHO / Simon Lim"
+    },
+    {
+      "page_ref": "who_aware_2022:p0310",
+      "source_id": "who_aware_2022",
+      "page": 310,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "who_aware_2022:p0591",
+      "source_id": "who_aware_2022",
+      "page": 591,
+      "word_tokens": 5,
+      "reason": "page_below_min_word_tokens",
+      "preview": "RESERVE ANTIBIOTICS © WHO / Sarah Pabst"
+    },
+    {
+      "page_ref": "who_aware_2022:p0592",
+      "source_id": "who_aware_2022",
+      "page": 592,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "who_aware_2022:p0642",
+      "source_id": "who_aware_2022",
+      "page": 642,
+      "word_tokens": 8,
+      "reason": "page_below_min_word_tokens",
+      "preview": "626The WHO AWaRe (Access, Watch, Reserve) antibiotic book"
+    },
+    {
+      "page_ref": "who_aware_2022:p0643",
+      "source_id": "who_aware_2022",
+      "page": 643,
+      "word_tokens": 2,
+      "reason": "page_below_min_word_tokens",
+      "preview": "DOSING GUIDANCE"
+    },
+    {
+      "page_ref": "who_aware_2022:p0644",
+      "source_id": "who_aware_2022",
+      "page": 644,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "who_aware_2022:p0696",
+      "source_id": "who_aware_2022",
+      "page": 696,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "who_aware_2022:p0697",
+      "source_id": "who_aware_2022",
+      "page": 697,
+      "word_tokens": 27,
+      "reason": "page_below_min_word_tokens",
+      "preview": "WORLD HEALTH ORGANIZATION Department of Health Products Policy and Standards Essential Medicines List Secretariat 20 avenue Appia 1211 Geneva 27 Switzerland Email: emlsecretariat@w"
+    },
+    {
+      "page_ref": "nice_ng250_pneumonia:p0007",
+      "source_id": "nice_ng250_pneumonia",
+      "page": 7,
+      "word_tokens": 28,
+      "reason": "page_below_min_word_tokens",
+      "preview": "Recommendations Pneumonia: diagnosis and management (NG250) © NICE 2026. All rights reserved. Subject to Notice of rights (https://www.nice.org.uk/terms-and- conditions#notice-of-r"
+    },
+    {
+      "page_ref": "icmr_t1dm_2022:p0001",
+      "source_id": "icmr_t1dm_2022",
+      "page": 1,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "icmr_t1dm_2022:p0002",
+      "source_id": "icmr_t1dm_2022",
+      "page": 2,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "icmr_t1dm_2022:p0003",
+      "source_id": "icmr_t1dm_2022",
+      "page": 3,
+      "word_tokens": 8,
+      "reason": "page_below_min_word_tokens",
+      "preview": "Guidelines for Management of T ype 1 Diabetes"
+    },
+    {
+      "page_ref": "icmr_t1dm_2022:p0006",
+      "source_id": "icmr_t1dm_2022",
+      "page": 6,
+      "word_tokens": 1,
+      "reason": "page_below_min_word_tokens",
+      "preview": "iv"
+    },
+    {
+      "page_ref": "icmr_t1dm_2022:p0008",
+      "source_id": "icmr_t1dm_2022",
+      "page": 8,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "icmr_t1dm_2022:p0173",
+      "source_id": "icmr_t1dm_2022",
+      "page": 173,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "icmr_t2dm_2018:p0001",
+      "source_id": "icmr_t2dm_2018",
+      "page": 1,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "icmr_t2dm_2018:p0002",
+      "source_id": "icmr_t2dm_2018",
+      "page": 2,
+      "word_tokens": 20,
+      "reason": "page_below_min_word_tokens",
+      "preview": "ICMR GUIDELINES FOR MANAGEMENT OF TYPE 2 DIABETES 2018 Indian Council of Medical Research, Ansari Nagar, New Delhi – 110 029"
+    },
+    {
+      "page_ref": "icmr_t2dm_2018:p0006",
+      "source_id": "icmr_t2dm_2018",
+      "page": 6,
+      "word_tokens": 10,
+      "reason": "page_below_min_word_tokens",
+      "preview": "ICMR Guidelines for Management of Type 2 Diabetes 2018 i"
+    },
+    {
+      "page_ref": "icmr_t2dm_2018:p0007",
+      "source_id": "icmr_t2dm_2018",
+      "page": 7,
+      "word_tokens": 10,
+      "reason": "page_below_min_word_tokens",
+      "preview": "ICMR Guidelines for Management of Type 2 Diabetes 2018 ii"
+    },
+    {
+      "page_ref": "icmr_t2dm_2018:p0008",
+      "source_id": "icmr_t2dm_2018",
+      "page": 8,
+      "word_tokens": 23,
+      "reason": "page_below_min_word_tokens",
+      "preview": "ICMR Guidelines for Management of Type 2 Diabetes 2018 iii Dr. Tanvir Kaur Scientist ‘F’ Non Communicable Disease Indian Council of Medical Research"
+    },
+    {
+      "page_ref": "cdc_sti_2021:p0190",
+      "source_id": "cdc_sti_2021",
+      "page": 190,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    },
+    {
+      "page_ref": "cdc_sti_2021:p0191",
+      "source_id": "cdc_sti_2021",
+      "page": 191,
+      "word_tokens": 0,
+      "reason": "page_below_min_word_tokens",
+      "preview": ""
+    }
+  ],
+  "duplicate_documents_audit": [],
+  "maximum_document_similarity_estimate": {
+    "approx_jaccard": 0.01992,
+    "documents": [
+      "nice_ng250_pneumonia",
+      "nice_ng136_hypertension"
+    ],
+    "note": "Largest bottom-k approximate Jaccard among all document pairs; below 0.45 candidate screen, so no document pair required exact confirmation."
+  },
+  "page_similarity_candidates": [
+    {
+      "page_a": "who_aware_2022:p0046",
+      "page_b": "who_aware_2022:p0047",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.490272,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0051",
+      "page_b": "who_aware_2022:p0059",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.74375,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0051",
+      "page_b": "who_aware_2022:p0072",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.641304,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0051",
+      "page_b": "who_aware_2022:p0085",
+      "approx_jaccard": 0.684211,
+      "exact_jaccard": 0.710602,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0051",
+      "page_b": "who_aware_2022:p0175",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.701449,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0051",
+      "page_b": "who_aware_2022:p0304",
+      "approx_jaccard": 0.6,
+      "exact_jaccard": 0.678571,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0059",
+      "page_b": "who_aware_2022:p0072",
+      "approx_jaccard": 0.753425,
+      "exact_jaccard": 0.722054,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0059",
+      "page_b": "who_aware_2022:p0085",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.732308,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0059",
+      "page_b": "who_aware_2022:p0175",
+      "approx_jaccard": 0.777778,
+      "exact_jaccard": 0.75,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0059",
+      "page_b": "who_aware_2022:p0304",
+      "approx_jaccard": 0.777778,
+      "exact_jaccard": 0.772575,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0072",
+      "page_b": "who_aware_2022:p0085",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.632708,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0072",
+      "page_b": "who_aware_2022:p0175",
+      "approx_jaccard": 0.706667,
+      "exact_jaccard": 0.650138,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0072",
+      "page_b": "who_aware_2022:p0304",
+      "approx_jaccard": 0.72973,
+      "exact_jaccard": 0.694118,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0078",
+      "page_b": "who_aware_2022:p0080",
+      "approx_jaccard": 0.777778,
+      "exact_jaccard": 0.832432,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0085",
+      "page_b": "who_aware_2022:p0175",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.691429,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0085",
+      "page_b": "who_aware_2022:p0304",
+      "approx_jaccard": 0.641026,
+      "exact_jaccard": 0.668622,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0091",
+      "page_b": "who_aware_2022:p0094",
+      "approx_jaccard": 0.684211,
+      "exact_jaccard": 0.746988,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0092",
+      "page_b": "who_aware_2022:p0095",
+      "approx_jaccard": 0.828571,
+      "exact_jaccard": 0.878719,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0093",
+      "page_b": "who_aware_2022:p0096",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.520755,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0112",
+      "page_b": "who_aware_2022:p0114",
+      "approx_jaccard": 0.828571,
+      "exact_jaccard": 0.829114,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0119",
+      "page_b": "who_aware_2022:p0229",
+      "approx_jaccard": 0.52381,
+      "exact_jaccard": 0.584615,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0120",
+      "page_b": "who_aware_2022:p0152",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.667774,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0126",
+      "page_b": "who_aware_2022:p0127",
+      "approx_jaccard": 0.828571,
+      "exact_jaccard": 0.799097,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0128",
+      "page_b": "who_aware_2022:p0129",
+      "approx_jaccard": 0.777778,
+      "exact_jaccard": 0.785276,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0157",
+      "page_b": "who_aware_2022:p0158",
+      "approx_jaccard": 0.828571,
+      "exact_jaccard": 0.84141,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0165",
+      "page_b": "who_aware_2022:p0379",
+      "approx_jaccard": 0.910448,
+      "exact_jaccard": 0.945887,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0166",
+      "page_b": "who_aware_2022:p0380",
+      "approx_jaccard": 0.969231,
+      "exact_jaccard": 0.930939,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0167",
+      "page_b": "who_aware_2022:p0381",
+      "approx_jaccard": 0.939394,
+      "exact_jaccard": 0.927954,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0168",
+      "page_b": "who_aware_2022:p0382",
+      "approx_jaccard": 0.969231,
+      "exact_jaccard": 0.935897,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0169",
+      "page_b": "who_aware_2022:p0383",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.611765,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0175",
+      "page_b": "who_aware_2022:p0304",
+      "approx_jaccard": 0.72973,
+      "exact_jaccard": 0.688822,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0187",
+      "page_b": "who_aware_2022:p0189",
+      "approx_jaccard": 0.52381,
+      "exact_jaccard": 0.616302,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0202",
+      "page_b": "who_aware_2022:p0203",
+      "approx_jaccard": 0.706667,
+      "exact_jaccard": 0.660853,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0221",
+      "page_b": "who_aware_2022:p0230",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.666667,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0230",
+      "page_b": "who_aware_2022:p0245",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.598485,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0233",
+      "page_b": "who_aware_2022:p0235",
+      "approx_jaccard": 0.882353,
+      "exact_jaccard": 0.909953,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0234",
+      "page_b": "who_aware_2022:p0236",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.52381,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0253",
+      "page_b": "who_aware_2022:p0266",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.459538,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0265",
+      "page_b": "who_aware_2022:p0281",
+      "approx_jaccard": 0.580247,
+      "exact_jaccard": 0.661538,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0281",
+      "page_b": "who_aware_2022:p0291",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.483871,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0295",
+      "page_b": "who_aware_2022:p0491",
+      "approx_jaccard": 0.6,
+      "exact_jaccard": 0.598901,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0296",
+      "page_b": "who_aware_2022:p0298",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.545932,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0398",
+      "page_b": "who_aware_2022:p0400",
+      "approx_jaccard": 0.855072,
+      "exact_jaccard": 0.894523,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0399",
+      "page_b": "who_aware_2022:p0401",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.528428,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0413",
+      "page_b": "who_aware_2022:p0415",
+      "approx_jaccard": 0.855072,
+      "exact_jaccard": 0.877333,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0414",
+      "page_b": "who_aware_2022:p0416",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.463918,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0414",
+      "page_b": "who_aware_2022:p0452",
+      "approx_jaccard": 0.52381,
+      "exact_jaccard": 0.455128,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0416",
+      "page_b": "who_aware_2022:p0454",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.538136,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0417",
+      "page_b": "who_aware_2022:p0435",
+      "approx_jaccard": 0.72973,
+      "exact_jaccard": 0.775,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0417",
+      "page_b": "who_aware_2022:p0455",
+      "approx_jaccard": 0.706667,
+      "exact_jaccard": 0.754821,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0423",
+      "page_b": "who_aware_2022:p0442",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.568389,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0423",
+      "page_b": "who_aware_2022:p0461",
+      "approx_jaccard": 0.684211,
+      "exact_jaccard": 0.662207,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0424",
+      "page_b": "who_aware_2022:p0443",
+      "approx_jaccard": 0.72973,
+      "exact_jaccard": 0.748792,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0424",
+      "page_b": "who_aware_2022:p0462",
+      "approx_jaccard": 0.6,
+      "exact_jaccard": 0.652893,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0425",
+      "page_b": "who_aware_2022:p0426",
+      "approx_jaccard": 0.52381,
+      "exact_jaccard": 0.598684,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0425",
+      "page_b": "who_aware_2022:p0444",
+      "approx_jaccard": 0.641026,
+      "exact_jaccard": 0.636364,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0425",
+      "page_b": "who_aware_2022:p0445",
+      "approx_jaccard": 0.505882,
+      "exact_jaccard": 0.538961,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0425",
+      "page_b": "who_aware_2022:p0463",
+      "approx_jaccard": 0.706667,
+      "exact_jaccard": 0.742424,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0425",
+      "page_b": "who_aware_2022:p0464",
+      "approx_jaccard": 0.52381,
+      "exact_jaccard": 0.571429,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0425",
+      "page_b": "who_aware_2022:p0466",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.528662,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0426",
+      "page_b": "who_aware_2022:p0444",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.53125,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0426",
+      "page_b": "who_aware_2022:p0445",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.589744,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0426",
+      "page_b": "who_aware_2022:p0463",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.535032,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0426",
+      "page_b": "who_aware_2022:p0464",
+      "approx_jaccard": 0.641026,
+      "exact_jaccard": 0.716312,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0426",
+      "page_b": "who_aware_2022:p0466",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.521212,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0427",
+      "page_b": "who_aware_2022:p0447",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.52551,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0427",
+      "page_b": "who_aware_2022:p0466",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.550265,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0428",
+      "page_b": "who_aware_2022:p0448",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.586207,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0429",
+      "page_b": "who_aware_2022:p0468",
+      "approx_jaccard": 0.505882,
+      "exact_jaccard": 0.559574,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0429",
+      "page_b": "who_aware_2022:p0479",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.527835,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0431",
+      "page_b": "who_aware_2022:p0433",
+      "approx_jaccard": 0.939394,
+      "exact_jaccard": 0.932886,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0435",
+      "page_b": "who_aware_2022:p0455",
+      "approx_jaccard": 0.802817,
+      "exact_jaccard": 0.8017,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0442",
+      "page_b": "who_aware_2022:p0461",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.523669,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0443",
+      "page_b": "who_aware_2022:p0462",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.590551,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0444",
+      "page_b": "who_aware_2022:p0445",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.648276,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0444",
+      "page_b": "who_aware_2022:p0447",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.6,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0444",
+      "page_b": "who_aware_2022:p0463",
+      "approx_jaccard": 0.706667,
+      "exact_jaccard": 0.64539,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0444",
+      "page_b": "who_aware_2022:p0464",
+      "approx_jaccard": 0.580247,
+      "exact_jaccard": 0.574324,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0444",
+      "page_b": "who_aware_2022:p0466",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.531646,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0445",
+      "page_b": "who_aware_2022:p0447",
+      "approx_jaccard": 0.505882,
+      "exact_jaccard": 0.662252,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0445",
+      "page_b": "who_aware_2022:p0463",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.546053,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0445",
+      "page_b": "who_aware_2022:p0464",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.65035,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0446",
+      "page_b": "who_aware_2022:p0465",
+      "approx_jaccard": 0.580247,
+      "exact_jaccard": 0.565217,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0447",
+      "page_b": "who_aware_2022:p0466",
+      "approx_jaccard": 0.706667,
+      "exact_jaccard": 0.671053,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0451",
+      "page_b": "who_aware_2022:p0453",
+      "approx_jaccard": 0.802817,
+      "exact_jaccard": 0.838542,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0463",
+      "page_b": "who_aware_2022:p0464",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.635714,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0463",
+      "page_b": "who_aware_2022:p0466",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.586667,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0464",
+      "page_b": "who_aware_2022:p0466",
+      "approx_jaccard": 0.6,
+      "exact_jaccard": 0.695035,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0507",
+      "page_b": "who_aware_2022:p0509",
+      "approx_jaccard": 0.6,
+      "exact_jaccard": 0.609215,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0508",
+      "page_b": "who_aware_2022:p0525",
+      "approx_jaccard": 0.620253,
+      "exact_jaccard": 0.600446,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0510",
+      "page_b": "who_aware_2022:p0527",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.589438,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0520",
+      "page_b": "who_aware_2022:p0536",
+      "approx_jaccard": 0.777778,
+      "exact_jaccard": 0.678363,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0521",
+      "page_b": "who_aware_2022:p0537",
+      "approx_jaccard": 0.505882,
+      "exact_jaccard": 0.598326,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0540",
+      "page_b": "who_aware_2022:p0542",
+      "approx_jaccard": 0.580247,
+      "exact_jaccard": 0.590535,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0563",
+      "page_b": "who_aware_2022:p0565",
+      "approx_jaccard": 0.753425,
+      "exact_jaccard": 0.843806,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0564",
+      "page_b": "who_aware_2022:p0566",
+      "approx_jaccard": 0.560976,
+      "exact_jaccard": 0.533821,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0580",
+      "page_b": "who_aware_2022:p0582",
+      "approx_jaccard": 0.828571,
+      "exact_jaccard": 0.795527,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0613",
+      "page_b": "who_aware_2022:p0629",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.477108,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "who_aware_2022:p0654",
+      "page_b": "who_aware_2022:p0668",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.434043,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng250_pneumonia:p0002",
+      "page_b": "nice_ng136_hypertension:p0002",
+      "approx_jaccard": 0.882353,
+      "exact_jaccard": 0.921708,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng250_pneumonia:p0002",
+      "page_b": "nice_ng28_t2dm:p0002",
+      "approx_jaccard": 0.939394,
+      "exact_jaccard": 0.921708,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng250_pneumonia:p0005",
+      "page_b": "nice_ng250_pneumonia:p0006",
+      "approx_jaccard": 0.469388,
+      "exact_jaccard": 0.469388,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng250_pneumonia:p0060",
+      "page_b": "nice_ng136_hypertension:p0053",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.669014,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng136_hypertension:p0002",
+      "page_b": "nice_ng28_t2dm:p0002",
+      "approx_jaccard": 0.882353,
+      "exact_jaccard": 0.915194,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0032",
+      "page_b": "nice_ng28_t2dm:p0081",
+      "approx_jaccard": 0.641026,
+      "exact_jaccard": 0.664384,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0033",
+      "page_b": "nice_ng28_t2dm:p0082",
+      "approx_jaccard": 0.509804,
+      "exact_jaccard": 0.509804,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0033",
+      "page_b": "nice_ng28_t2dm:p0088",
+      "approx_jaccard": 0.541667,
+      "exact_jaccard": 0.541667,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0033",
+      "page_b": "nice_ng28_t2dm:p0097",
+      "approx_jaccard": 0.509804,
+      "exact_jaccard": 0.509804,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0041",
+      "page_b": "nice_ng28_t2dm:p0046",
+      "approx_jaccard": 0.684211,
+      "exact_jaccard": 0.679245,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0042",
+      "page_b": "nice_ng28_t2dm:p0047",
+      "approx_jaccard": 0.882353,
+      "exact_jaccard": 0.925697,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0044",
+      "page_b": "nice_ng28_t2dm:p0061",
+      "approx_jaccard": 0.706667,
+      "exact_jaccard": 0.72549,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0050",
+      "page_b": "nice_ng28_t2dm:p0057",
+      "approx_jaccard": 0.52381,
+      "exact_jaccard": 0.549865,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0050",
+      "page_b": "nice_ng28_t2dm:p0061",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.450402,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0054",
+      "page_b": "nice_ng28_t2dm:p0125",
+      "approx_jaccard": 0.560976,
+      "exact_jaccard": 0.616052,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0057",
+      "page_b": "nice_ng28_t2dm:p0061",
+      "approx_jaccard": 0.488372,
+      "exact_jaccard": 0.455026,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0067",
+      "page_b": "nice_ng28_t2dm:p0123",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.723636,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0075",
+      "page_b": "nice_ng28_t2dm:p0078",
+      "approx_jaccard": 0.939394,
+      "exact_jaccard": 0.952,
+      "decision": "remove_later_page"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0076",
+      "page_b": "nice_ng28_t2dm:p0079",
+      "approx_jaccard": 1.0,
+      "exact_jaccard": 0.981013,
+      "decision": "remove_later_page"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0082",
+      "page_b": "nice_ng28_t2dm:p0088",
+      "approx_jaccard": 0.8125,
+      "exact_jaccard": 0.8125,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0082",
+      "page_b": "nice_ng28_t2dm:p0097",
+      "approx_jaccard": 0.875,
+      "exact_jaccard": 0.875,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0088",
+      "page_b": "nice_ng28_t2dm:p0097",
+      "approx_jaccard": 0.8125,
+      "exact_jaccard": 0.8125,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0091",
+      "page_b": "nice_ng28_t2dm:p0095",
+      "approx_jaccard": 0.471264,
+      "exact_jaccard": 0.454321,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0091",
+      "page_b": "nice_ng28_t2dm:p0101",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.478803,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0094",
+      "page_b": "nice_ng28_t2dm:p0099",
+      "approx_jaccard": 0.454545,
+      "exact_jaccard": 0.517327,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0095",
+      "page_b": "nice_ng28_t2dm:p0101",
+      "approx_jaccard": 0.662338,
+      "exact_jaccard": 0.694823,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0109",
+      "page_b": "nice_ng28_t2dm:p0110",
+      "approx_jaccard": 0.542169,
+      "exact_jaccard": 0.529032,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0109",
+      "page_b": "nice_ng28_t2dm:p0111",
+      "approx_jaccard": 0.505882,
+      "exact_jaccard": 0.472622,
+      "decision": "retain_both"
+    },
+    {
+      "page_a": "nice_ng28_t2dm:p0110",
+      "page_b": "nice_ng28_t2dm:p0111",
+      "approx_jaccard": 0.52381,
+      "exact_jaccard": 0.531056,
+      "decision": "retain_both"
+    }
+  ],
+  "language_audit": [
+    {
+      "id": "who_aware_2022",
+      "tool": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "window_chars": 6000,
+      "window_count": 5,
+      "english_windows": 5,
+      "mean_top_probability": 0.999997,
+      "decision": "retain",
+      "windows": [
+        {
+          "start_char": 0,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 356293,
+          "top_language": "en",
+          "top_probability": 0.999996,
+          "runner_up": null
+        },
+        {
+          "start_char": 712586,
+          "top_language": "en",
+          "top_probability": 0.999999,
+          "runner_up": null
+        },
+        {
+          "start_char": 1068878,
+          "top_language": "en",
+          "top_probability": 0.999998,
+          "runner_up": null
+        },
+        {
+          "start_char": 1425171,
+          "top_language": "en",
+          "top_probability": 0.999993,
+          "runner_up": null
+        }
+      ]
+    },
+    {
+      "id": "nice_ng250_pneumonia",
+      "tool": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "window_chars": 6000,
+      "window_count": 5,
+      "english_windows": 5,
+      "mean_top_probability": 0.999997,
+      "decision": "retain",
+      "windows": [
+        {
+          "start_char": 0,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 23140,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 46280,
+          "top_language": "en",
+          "top_probability": 0.999998,
+          "runner_up": null
+        },
+        {
+          "start_char": 69420,
+          "top_language": "en",
+          "top_probability": 0.999996,
+          "runner_up": null
+        },
+        {
+          "start_char": 92560,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        }
+      ]
+    },
+    {
+      "id": "nice_ng136_hypertension",
+      "tool": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "window_chars": 6000,
+      "window_count": 5,
+      "english_windows": 5,
+      "mean_top_probability": 0.999997,
+      "decision": "retain",
+      "windows": [
+        {
+          "start_char": 0,
+          "top_language": "en",
+          "top_probability": 0.999995,
+          "runner_up": null
+        },
+        {
+          "start_char": 22518,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 45036,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 67554,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 90072,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        }
+      ]
+    },
+    {
+      "id": "nice_ng28_t2dm",
+      "tool": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "window_chars": 6000,
+      "window_count": 5,
+      "english_windows": 5,
+      "mean_top_probability": 0.999996,
+      "decision": "retain",
+      "windows": [
+        {
+          "start_char": 0,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 50143,
+          "top_language": "en",
+          "top_probability": 0.999996,
+          "runner_up": null
+        },
+        {
+          "start_char": 100286,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 150428,
+          "top_language": "en",
+          "top_probability": 0.999995,
+          "runner_up": null
+        },
+        {
+          "start_char": 200571,
+          "top_language": "en",
+          "top_probability": 0.999996,
+          "runner_up": null
+        }
+      ]
+    },
+    {
+      "id": "icmr_t1dm_2022",
+      "tool": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "window_chars": 6000,
+      "window_count": 5,
+      "english_windows": 5,
+      "mean_top_probability": 0.999996,
+      "decision": "retain",
+      "windows": [
+        {
+          "start_char": 0,
+          "top_language": "en",
+          "top_probability": 0.999995,
+          "runner_up": null
+        },
+        {
+          "start_char": 128695,
+          "top_language": "en",
+          "top_probability": 0.999998,
+          "runner_up": null
+        },
+        {
+          "start_char": 257390,
+          "top_language": "en",
+          "top_probability": 0.999998,
+          "runner_up": null
+        },
+        {
+          "start_char": 386084,
+          "top_language": "en",
+          "top_probability": 0.999995,
+          "runner_up": null
+        },
+        {
+          "start_char": 514779,
+          "top_language": "en",
+          "top_probability": 0.999995,
+          "runner_up": null
+        }
+      ]
+    },
+    {
+      "id": "icmr_t2dm_2018",
+      "tool": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "window_chars": 6000,
+      "window_count": 5,
+      "english_windows": 5,
+      "mean_top_probability": 0.999996,
+      "decision": "retain",
+      "windows": [
+        {
+          "start_char": 0,
+          "top_language": "en",
+          "top_probability": 0.999994,
+          "runner_up": null
+        },
+        {
+          "start_char": 22974,
+          "top_language": "en",
+          "top_probability": 0.999998,
+          "runner_up": null
+        },
+        {
+          "start_char": 45948,
+          "top_language": "en",
+          "top_probability": 0.999998,
+          "runner_up": null
+        },
+        {
+          "start_char": 68923,
+          "top_language": "en",
+          "top_probability": 0.999995,
+          "runner_up": null
+        },
+        {
+          "start_char": 91897,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        }
+      ]
+    },
+    {
+      "id": "cdc_sti_2021",
+      "tool": "langdetect 1.0.9",
+      "detector_seed": 0,
+      "window_chars": 6000,
+      "window_count": 5,
+      "english_windows": 5,
+      "mean_top_probability": 0.999997,
+      "decision": "retain",
+      "windows": [
+        {
+          "start_char": 0,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 275593,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 551186,
+          "top_language": "en",
+          "top_probability": 0.999998,
+          "runner_up": null
+        },
+        {
+          "start_char": 826780,
+          "top_language": "en",
+          "top_probability": 0.999997,
+          "runner_up": null
+        },
+        {
+          "start_char": 1102373,
+          "top_language": "en",
+          "top_probability": 0.999996,
+          "runner_up": null
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "who_aware_2022",
+      "organization_code": "WHO",
+      "organization": "World Health Organization (WHO)",
+      "title": "The WHO AWaRe (Access, Watch, Reserve) antibiotic book",
+      "version": "2022 edition; issued 9 December 2022",
+      "source_pdf": "who_aware_antibiotic_book_2022.pdf",
+      "final_txt": "who_aware_2022.txt",
+      "pdf_pages": 697,
+      "retained_pages": 680,
+      "pages_removed_length": 17,
+      "pages_removed_deduplication": 0,
+      "pages_removed_language": 0,
+      "raw_word_tokens": 210240,
+      "final_word_tokens": 210144,
+      "final_chars": 1431307,
+      "final_bytes": 1453075,
+      "final_sha256": "0f08eff720a6a7f30004600fe1d81e9588937ec23ece1c27ccd0afd9ab313ea8",
+      "duplicate_of_document": null,
+      "language_detection": {
+        "id": "who_aware_2022",
+        "tool": "langdetect 1.0.9",
+        "detector_seed": 0,
+        "window_chars": 6000,
+        "window_count": 5,
+        "english_windows": 5,
+        "mean_top_probability": 0.999997,
+        "decision": "retain",
+        "windows": [
+          {
+            "start_char": 0,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 356293,
+            "top_language": "en",
+            "top_probability": 0.999996,
+            "runner_up": null
+          },
+          {
+            "start_char": 712586,
+            "top_language": "en",
+            "top_probability": 0.999999,
+            "runner_up": null
+          },
+          {
+            "start_char": 1068878,
+            "top_language": "en",
+            "top_probability": 0.999998,
+            "runner_up": null
+          },
+          {
+            "start_char": 1425171,
+            "top_language": "en",
+            "top_probability": 0.999993,
+            "runner_up": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "nice_ng250_pneumonia",
+      "organization_code": "NICE",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "title": "Pneumonia: diagnosis and management (NICE guideline NG250)",
+      "version": "Published 2 September 2025; © NICE 2026 PDF",
+      "source_pdf": "nice_ng250_pneumonia.pdf",
+      "final_txt": "nice_ng250_pneumonia.txt",
+      "pdf_pages": 61,
+      "retained_pages": 60,
+      "pages_removed_length": 1,
+      "pages_removed_deduplication": 0,
+      "pages_removed_language": 0,
+      "raw_word_tokens": 14729,
+      "final_word_tokens": 14701,
+      "final_chars": 98501,
+      "final_bytes": 99813,
+      "final_sha256": "cdbf0647b500acb45dc0d734966f434aca7780f593ab4568ff762b9eeaccae81",
+      "duplicate_of_document": null,
+      "language_detection": {
+        "id": "nice_ng250_pneumonia",
+        "tool": "langdetect 1.0.9",
+        "detector_seed": 0,
+        "window_chars": 6000,
+        "window_count": 5,
+        "english_windows": 5,
+        "mean_top_probability": 0.999997,
+        "decision": "retain",
+        "windows": [
+          {
+            "start_char": 0,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 23140,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 46280,
+            "top_language": "en",
+            "top_probability": 0.999998,
+            "runner_up": null
+          },
+          {
+            "start_char": 69420,
+            "top_language": "en",
+            "top_probability": 0.999996,
+            "runner_up": null
+          },
+          {
+            "start_char": 92560,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "nice_ng136_hypertension",
+      "organization_code": "NICE",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "title": "Hypertension in adults: diagnosis and management (NICE guideline NG136)",
+      "version": "Published 28 August 2019; last updated 26 February 2026",
+      "source_pdf": "nice_ng136_hypertension.pdf",
+      "final_txt": "nice_ng136_hypertension.txt",
+      "pdf_pages": 55,
+      "retained_pages": 55,
+      "pages_removed_length": 0,
+      "pages_removed_deduplication": 0,
+      "pages_removed_language": 0,
+      "raw_word_tokens": 14291,
+      "final_word_tokens": 14291,
+      "final_chars": 96018,
+      "final_bytes": 97152,
+      "final_sha256": "81158628ceebdb3c45376c348fd5c71e0ed018369665f360fb32d9e8189641b5",
+      "duplicate_of_document": null,
+      "language_detection": {
+        "id": "nice_ng136_hypertension",
+        "tool": "langdetect 1.0.9",
+        "detector_seed": 0,
+        "window_chars": 6000,
+        "window_count": 5,
+        "english_windows": 5,
+        "mean_top_probability": 0.999997,
+        "decision": "retain",
+        "windows": [
+          {
+            "start_char": 0,
+            "top_language": "en",
+            "top_probability": 0.999995,
+            "runner_up": null
+          },
+          {
+            "start_char": 22518,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 45036,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 67554,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 90072,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "nice_ng28_t2dm",
+      "organization_code": "NICE",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "title": "Type 2 diabetes in adults: management (NICE guideline NG28)",
+      "version": "Published 2 December 2015; last updated 18 February 2026",
+      "source_pdf": "nice_ng28_type2_diabetes.pdf",
+      "final_txt": "nice_ng28_t2dm.txt",
+      "pdf_pages": 131,
+      "retained_pages": 129,
+      "pages_removed_length": 0,
+      "pages_removed_deduplication": 2,
+      "pages_removed_language": 0,
+      "raw_word_tokens": 30666,
+      "final_word_tokens": 29987,
+      "final_chars": 206443,
+      "final_bytes": 209384,
+      "final_sha256": "bb490ec959633ea8b47368e35100ac932c49b486e88bc9c270cccab1af9de3bd",
+      "duplicate_of_document": null,
+      "language_detection": {
+        "id": "nice_ng28_t2dm",
+        "tool": "langdetect 1.0.9",
+        "detector_seed": 0,
+        "window_chars": 6000,
+        "window_count": 5,
+        "english_windows": 5,
+        "mean_top_probability": 0.999996,
+        "decision": "retain",
+        "windows": [
+          {
+            "start_char": 0,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 50143,
+            "top_language": "en",
+            "top_probability": 0.999996,
+            "runner_up": null
+          },
+          {
+            "start_char": 100286,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 150428,
+            "top_language": "en",
+            "top_probability": 0.999995,
+            "runner_up": null
+          },
+          {
+            "start_char": 200571,
+            "top_language": "en",
+            "top_probability": 0.999996,
+            "runner_up": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "icmr_t1dm_2022",
+      "organization_code": "ICMR",
+      "organization": "Indian Council of Medical Research (ICMR)",
+      "title": "Guidelines for Management of Type 1 Diabetes",
+      "version": "2022 edition; copyright © 2022 ICMR",
+      "source_pdf": "icmr_type1_diabetes_guidelines_2022.pdf",
+      "final_txt": "icmr_t1dm_2022.txt",
+      "pdf_pages": 173,
+      "retained_pages": 167,
+      "pages_removed_length": 6,
+      "pages_removed_deduplication": 0,
+      "pages_removed_language": 0,
+      "raw_word_tokens": 79701,
+      "final_word_tokens": 79692,
+      "final_chars": 520647,
+      "final_bytes": 525141,
+      "final_sha256": "86cee04f535f922f3c8e913b4cad5b9f978ba2b4ce553ced2c5f1b299c134e17",
+      "duplicate_of_document": null,
+      "language_detection": {
+        "id": "icmr_t1dm_2022",
+        "tool": "langdetect 1.0.9",
+        "detector_seed": 0,
+        "window_chars": 6000,
+        "window_count": 5,
+        "english_windows": 5,
+        "mean_top_probability": 0.999996,
+        "decision": "retain",
+        "windows": [
+          {
+            "start_char": 0,
+            "top_language": "en",
+            "top_probability": 0.999995,
+            "runner_up": null
+          },
+          {
+            "start_char": 128695,
+            "top_language": "en",
+            "top_probability": 0.999998,
+            "runner_up": null
+          },
+          {
+            "start_char": 257390,
+            "top_language": "en",
+            "top_probability": 0.999998,
+            "runner_up": null
+          },
+          {
+            "start_char": 386084,
+            "top_language": "en",
+            "top_probability": 0.999995,
+            "runner_up": null
+          },
+          {
+            "start_char": 514779,
+            "top_language": "en",
+            "top_probability": 0.999995,
+            "runner_up": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "icmr_t2dm_2018",
+      "organization_code": "ICMR",
+      "organization": "Indian Council of Medical Research (ICMR)",
+      "title": "ICMR Guidelines for Management of Type 2 Diabetes 2018",
+      "version": "2018 edition",
+      "source_pdf": "icmr_type2_diabetes_guidelines_2018.pdf",
+      "final_txt": "icmr_t2dm_2018.txt",
+      "pdf_pages": 82,
+      "retained_pages": 77,
+      "pages_removed_length": 5,
+      "pages_removed_deduplication": 0,
+      "pages_removed_language": 0,
+      "raw_word_tokens": 15550,
+      "final_word_tokens": 15487,
+      "final_chars": 98222,
+      "final_bytes": 99612,
+      "final_sha256": "7526a5b2eb5bbe63e0a1909b0f2b261da4e0f4549adbe73d25e3abddcb43e199",
+      "duplicate_of_document": null,
+      "language_detection": {
+        "id": "icmr_t2dm_2018",
+        "tool": "langdetect 1.0.9",
+        "detector_seed": 0,
+        "window_chars": 6000,
+        "window_count": 5,
+        "english_windows": 5,
+        "mean_top_probability": 0.999996,
+        "decision": "retain",
+        "windows": [
+          {
+            "start_char": 0,
+            "top_language": "en",
+            "top_probability": 0.999994,
+            "runner_up": null
+          },
+          {
+            "start_char": 22974,
+            "top_language": "en",
+            "top_probability": 0.999998,
+            "runner_up": null
+          },
+          {
+            "start_char": 45948,
+            "top_language": "en",
+            "top_probability": 0.999998,
+            "runner_up": null
+          },
+          {
+            "start_char": 68923,
+            "top_language": "en",
+            "top_probability": 0.999995,
+            "runner_up": null
+          },
+          {
+            "start_char": 91897,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cdc_sti_2021",
+      "organization_code": "CDC",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "title": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+      "version": "MMWR Recommendations and Reports, Vol. 70, No. RR-4, 23 July 2021",
+      "source_pdf": "cdc_sti_treatment_guidelines_2021.pdf",
+      "final_txt": "cdc_sti_2021.txt",
+      "pdf_pages": 192,
+      "retained_pages": 190,
+      "pages_removed_length": 2,
+      "pages_removed_deduplication": 0,
+      "pages_removed_language": 0,
+      "raw_word_tokens": 169964,
+      "final_word_tokens": 169964,
+      "final_chars": 1109252,
+      "final_bytes": 1117873,
+      "final_sha256": "e6c5d9424f44d0963f2891f757e47c2ea430b743f5864df7a9d80d87575b5543",
+      "duplicate_of_document": null,
+      "language_detection": {
+        "id": "cdc_sti_2021",
+        "tool": "langdetect 1.0.9",
+        "detector_seed": 0,
+        "window_chars": 6000,
+        "window_count": 5,
+        "english_windows": 5,
+        "mean_top_probability": 0.999997,
+        "decision": "retain",
+        "windows": [
+          {
+            "start_char": 0,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 275593,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 551186,
+            "top_language": "en",
+            "top_probability": 0.999998,
+            "runner_up": null
+          },
+          {
+            "start_char": 826780,
+            "top_language": "en",
+            "top_probability": 0.999997,
+            "runner_up": null
+          },
+          {
+            "start_char": 1102373,
+            "top_language": "en",
+            "top_probability": 0.999996,
+            "runner_up": null
+          }
+        ]
+      }
+    }
+  ],
+  "removed_pages_total": 33,
+  "retained_pages_total": 1358,
+  "final_txt_count": 7,
+  "pdf_pages_removed_by_stage": {
+    "length_filter": 31,
+    "deduplication": 2,
+    "language_filter": 0
+  },
+  "checks": {
+    "all_seven_source_pdfs_represented_at_start": true,
+    "at_least_five_pdfs_final": true,
+    "at_least_300_pages_final": true,
+    "final_txt_count_matches_retained_documents": true,
+    "final_word_and_page_counts_match_files": true,
+    "every_final_file_is_nonempty": true
+  },
+  "corpus_cleaning_complete": true,
+  "elapsed_seconds": 7.26
+}
